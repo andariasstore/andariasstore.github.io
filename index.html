@@ -21,18 +21,22 @@
 #jobList .empty{grid-column:1/-1}
 #jobList{align-items:stretch;gap:10px}
 @media(max-width:360px){main{padding:10px}#jobList{gap:8px}#jobList .card{padding:9px}}
+.page-header{display:flex;align-items:center;gap:12px;flex-shrink:0}
+#headerBack{width:44px;min-width:44px;height:44px;padding:0;background:#ffffff26;color:white;font-size:22px}
+#loginButton{min-height:44px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+#headerBack:focus-visible{outline-color:white}
 </style>
 </head>
 <body>
 <div id="app">
-<header><h1 id="pageTitle">Jobs Singapore</h1><p id="pageSubtitle">Daftar lowongan pekerjaan</p></header>
+<header class="page-header"><button type="button" id="headerBack" aria-label="Kembali ke daftar" hidden>←</button><div><h1 id="pageTitle">Jobs Singapore</h1><p id="pageSubtitle">Daftar lowongan pekerjaan</p></div></header>
 <div class="filters" id="filters">
 <input id="search" type="search" placeholder="Cari pekerjaan atau perusahaan..." aria-label="Cari pekerjaan">
 <select id="category" aria-label="Kategori pekerjaan"><option value="">Semua kategori</option></select>
 </div>
 <main id="mainContent"><section id="jobListPage"><p class="count" id="jobCount"></p><div id="jobList"></div></section><section id="jobDetailPage" hidden></section></main>
-<div class="bottom-action" id="bottomAction" hidden><button class="back" id="backButton">← Kembali ke daftar</button></div>
+<div class="bottom-action" id="bottomAction"><button type="button" id="loginButton">Lanjut ke Login →</button></div>
 </div>
 <script>
 const JOBS_API_URL = "https://mvwflakurihhakdrlteg.supabase.co/functions/v1/jobss";
@@ -70,11 +74,11 @@ function detail(id){
   listSection("Kewarganegaraan",j.eligible_nationalities)+textSection("Alamat",j.location_address||"Alamat lengkap belum tersedia.")+
   '<div class="notice">Sebagian persyaratan merupakan perkiraan. Konfirmasikan gaji, kualifikasi, lokasi, dan kelayakan izin kerja kepada pemberi kerja.</div></article>';
   $("pageTitle").textContent="Detail Pekerjaan";$("pageSubtitle").textContent=j.id;
-  $("filters").hidden=true;$("jobListPage").hidden=true;$("jobDetailPage").hidden=false;$("bottomAction").hidden=false;$("mainContent").scrollTop=0;
+  $("filters").hidden=true;$("jobListPage").hidden=true;$("jobDetailPage").hidden=false;$("headerBack").hidden=false;$("bottomAction").hidden=true;$("mainContent").scrollTop=0;
 }
 function back(){
   $("pageTitle").textContent="Jobs Singapore";$("pageSubtitle").textContent="Daftar lowongan pekerjaan";
-  $("filters").hidden=false;$("jobListPage").hidden=false;$("jobDetailPage").hidden=true;$("bottomAction").hidden=true;$("mainContent").scrollTop=0;
+  $("filters").hidden=false;$("jobListPage").hidden=false;$("jobDetailPage").hidden=true;$("headerBack").hidden=true;$("bottomAction").hidden=false;$("mainContent").scrollTop=0;
 }
 function renderCategories(){
   const select=$("category");
@@ -109,7 +113,8 @@ async function loadJobs(){
 $("search").addEventListener("input",render);
 $("category").addEventListener("change",render);
 $("jobList").addEventListener("click",e=>{const b=e.target.closest("[data-job-id]");if(b)detail(b.dataset.jobId)});
-$("backButton").addEventListener("click",back);
+$("headerBack").addEventListener("click",back);
+$("loginButton").addEventListener("click",()=>{window.location.href="login.html"});
 loadJobs();
 </script>
 </body>
