@@ -88,9 +88,17 @@
     catch (error) { status.textContent = 'Gagal: ' + error.message; }
     finally { buttons.forEach(b => b.disabled = false); reset.disabled = false; }
   }
+  const burInput = document.getElementById('bur');
+  function removeBurPrefix(value) {
+    return value.replace(/^\s*(?:\+65|65)/, '');
+  }
+  burInput.addEventListener('input', () => {
+    const normalized = removeBurPrefix(burInput.value);
+    if (normalized !== burInput.value) burInput.value = normalized;
+  });
   burForm.addEventListener('submit', event => {
     event.preventDefault();
-    const bur = '+65' + document.getElementById('bur').value.trim();
+    const bur = '+65' + removeBurPrefix(burInput.value.trim());
     if (!/^\+65[0-9]+$/.test(bur)) return;
     run(burForm, async () => {
       await send({ action: 'save_bur', bur });
