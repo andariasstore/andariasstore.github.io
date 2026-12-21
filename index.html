@@ -36,7 +36,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <select id="category" aria-label="Kategori pekerjaan"><option value="">Semua kategori</option></select>
 </div>
 <main id="mainContent"><section id="jobListPage"><p class="count" id="jobCount"></p><div id="jobList"></div></section><section id="jobDetailPage" hidden></section></main>
-<div class="bottom-action" id="bottomAction"><button type="button" id="loginButton">Lanjut ke Login →</button></div>
+<div class="bottom-action" id="bottomAction" hidden><button type="button" id="loginButton">Lanjut ke Login →</button></div>
 </div>
 <script>
 const JOBS_API_URL = "https://mvwflakurihhakdrlteg.supabase.co/functions/v1/jobss";
@@ -78,7 +78,7 @@ function detail(id){
 }
 function back(){
   $("pageTitle").textContent="Jobs Singapore";$("pageSubtitle").textContent="Daftar lowongan pekerjaan";
-  $("filters").hidden=false;$("jobListPage").hidden=false;$("jobDetailPage").hidden=true;$("headerBack").hidden=true;$("bottomAction").hidden=false;$("mainContent").scrollTop=0;
+  $("filters").hidden=false;$("jobListPage").hidden=false;$("jobDetailPage").hidden=true;$("headerBack").hidden=true;$("bottomAction").hidden=true;$("mainContent").scrollTop=0;
 }
 function renderCategories(){
   const select=$("category");
