@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jobs Singapore</title>
+<style>
+*{box-sizing:border-box}html,body,#app{height:100%;margin:0}body{font-family:system-ui,sans-serif;background:#e2e8f0;color:#0f172a}#app{max-width:500px;margin:auto;display:flex;flex-direction:column;overflow:hidden;background:#f8fafc}header{background:#2563eb;color:white;padding:18px 16px}h1,h2,h3,p{margin:0}header p{font-size:13px;margin-top:4px}.filters{display:grid;gap:8px;padding:12px 16px;background:white}input,select,button{font:inherit}input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:white;color:#0f172a}main{flex:1;min-height:0;overflow-y:auto;padding:16px}.count,.muted{font-size:13px;color:#64748b}.count{margin-bottom:12px}.card{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin-bottom:12px}.head{display:flex;gap:12px;align-items:flex-start}.icon{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;background:#dbeafe;border-radius:12px;font-size:22px}h2{font-size:18px}.company{font-size:13px;color:#475569;margin-top:4px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.tag{font-size:12px;border-radius:20px;padding:5px 9px;background:#eff6ff;color:#1d4ed8}.location{font-size:14px;color:#475569;margin:8px 0}.salary{font-size:19px;font-weight:700;color:#15803d;margin:8px 0}.description,section p,li{font-size:14px;line-height:1.6;color:#334155}.description{margin-bottom:12px}button{border:0;border-radius:10px;padding:11px 16px;background:#2563eb;color:white;cursor:pointer;font-weight:600;width:100%}.detail-section{margin-top:20px}.detail-section h3{font-size:16px;margin-bottom:8px}ul{padding-left:20px;margin:0}.notice{background:#fef3c7;color:#92400e;padding:12px;border-radius:10px;font-size:13px;margin-top:16px}.bottom-action{padding:12px 16px;border-top:1px solid #e2e8f0;background:white}.back{background:#e2e8f0;color:#0f172a}[hidden]{display:none!important}.empty{text-align:center;padding:32px;color:#64748b}
+</style>
+</head>
+<body>
+<div id="app">
+<header><h1 id="pageTitle">Jobs Singapore</h1><p id="pageSubtitle">Daftar lowongan pekerjaan</p></header>
+<div class="filters" id="filters">
+<input id="search" type="search" placeholder="Cari pekerjaan atau perusahaan..." aria-label="Cari pekerjaan">
+<select id="category" aria-label="Kategori pekerjaan"><option value="">Semua kategori</option></select>
+</div>
+<main id="mainContent"><section id="jobListPage"><p class="count" id="jobCount"></p><div id="jobList"></div></section><section id="jobDetailPage" hidden></section></main>
+<div class="bottom-action" id="bottomAction" hidden><button class="back" id="backButton">← Kembali ke daftar</button></div>
+</div>
+<script>
+const jobsResponse = {
+  "success": true,
+  "data": [{
+    "id": "SG001",
+    "title": "Warehouse Operator",
+    "company": "JOU Warehousing and Logistics (Singapore) Pte. Ltd.",
+    "category": "Logistics & Warehousing",
+    "icon": "package",
+    "location_country": "Singapore",
+    "location_region": "West Region",
+    "location_area": "Tuas North",
+    "location_address": null,
+    "location_postal_code": null,
+    "location_latitude": 1.3275,
+    "location_longitude": 103.642,
+    "location_precision": "area",
+    "location_source": "https://www.onemap.gov.sg/",
+    "salary_min": 1800,
+    "salary_max": 2500,
+    "salary_currency": "SGD",
+    "salary_period": "monthly",
+    "salary_negotiable": null,
+    "employment_type": "Full-time",
+    "experience_level": "Entry Level",
+    "experience_required": "No minimum experience stated; entry-level suitability is inferred and should be confirmed with the employer.",
+    "education_required": "No formal education requirement stated; secondary education may be beneficial but is not employer-confirmed.",
+    "requirements_source": "inferred_from_job_title_and_role",
+    "requirements_confidence": "medium",
+    "description": "Supports warehouse operations by handling incoming goods, organizing stock, and preparing items for storage or dispatch.",
+    "full_description": "The Warehouse Operator supports the day-to-day movement and organization of goods within a warehouse. Typical work in this occupation can include receiving deliveries, checking and arranging stock, preparing items for dispatch, and keeping work areas orderly. Exact duties, equipment requirements, and shift arrangements should be confirmed with the employer.",
+    "responsibilities": [
+      "Typical duty: Receive, check, store, and organize incoming goods.",
+      "Typical duty: Pick, pack, label, and prepare orders for dispatch.",
+      "Typical duty: Update stock records and assist with inventory counts.",
+      "Typical duty: Keep storage areas clean and follow warehouse safety procedures."
+    ],
+    "qualifications": [
+      "Suggested qualification: Able to perform routine warehouse tasks safely.",
+      "Suggested qualification: Able to follow work instructions and handle goods carefully.",
+      "Suggested qualification: Previous warehouse experience may be beneficial; confirm whether it is required."
+    ],
+    "skills": [
+      "Relevant skill: Stock handling and inventory organization.",
+      "Relevant skill: Picking, packing, and order preparation.",
+      "Relevant skill: Attention to detail.",
+      "Relevant skill: Teamwork and communication.",
+      "Relevant skill: Workplace safety awareness."
+    ],
+    "work_permit": false,
+    "s_pass": false,
+    "employment_pass": false,
+    "visa_sponsorship": false,
+    "eligible_nationalities": ["Malaysia","China","Hong Kong (HKSAR passport)","Macau","South Korea","Taiwan"]
+  }]
+};
+const $ = id => document.getElementById(id);
+const jobs = jobsResponse.success && Array.isArray(jobsResponse.data) ? jobsResponse.data : [];
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+function salary(j){
+  const a=j.salary_min,b=j.salary_max;
+  if(a==null && b==null)return "Gaji tidak dicantumkan";
+  const n=v=>Number(v).toLocaleString("en-SG");
+  const amount=a!=null && b!=null ? (a===b?n(a):n(a)+" – "+n(b)) : a!=null ? "From "+n(a) : "Up to "+n(b);
+  const period={monthly:"month",yearly:"year",weekly:"week",daily:"day",hourly:"hour"}[j.salary_period];
+  return (j.salary_currency||"")+" "+amount+(period?" / "+period:"");
+}
+const locationText=j=>[j.location_area,j.location_region,j.location_country].filter(Boolean).join(", ");
+const icon=j=>({package:"📦",truck:"🚚",warehouse:"🏭",laptop:"💻",wrench:"🔧"}[j.icon]||"💼");
+const tags=j=>[j.category,j.employment_type,j.experience_level].filter(Boolean).map(v=>'<span class="tag">'+esc(v)+'</span>').join("");
+function head(j){return '<div class="head"><div class="icon">'+icon(j)+'</div><div><h2>'+esc(j.title)+'</h2><p class="company">'+esc(j.company)+'</p></div></div><div class="tags">'+tags(j)+'</div><p class="location">📍 '+esc(locationText(j))+'</p><p class="salary">'+esc(salary(j))+'</p>'}
+function render(){
+  const q=$("search").value.trim().toLowerCase(), cat=$("category").value;
+  const filtered=jobs.filter(j=>[j.id,j.title,j.company,j.category,j.location_area,j.location_region,j.location_country].filter(Boolean).join(" ").toLowerCase().includes(q)&&(!cat||j.category===cat));
+  $("jobCount").textContent=filtered.length+" pekerjaan ditemukan";
+  $("jobList").innerHTML=filtered.length?filtered.map(j=>'<article class="card">'+head(j)+'<p class="description">'+esc(j.description)+'</p><button data-job-id="'+esc(j.id)+'">Lihat Detail</button></article>').join(""):'<div class="empty">Tidak ada pekerjaan yang ditemukan.</div>';
+}
+function textSection(title,v){return v?'<section class="detail-section"><h3>'+esc(title)+'</h3><p>'+esc(v)+'</p></section>':""}
+function listSection(title,items){return Array.isArray(items)&&items.length?'<section class="detail-section"><h3>'+esc(title)+'</h3><ul>'+items.map(v=>'<li>'+esc(v)+'</li>').join("")+'</ul></section>':""}
+function bool(v){return v===true?"Ya":v===false?"Tidak":"Tidak diketahui"}
+function detail(id){
+  const j=jobs.find(x=>x.id===id);if(!j)return;
+  $("jobDetailPage").innerHTML='<article class="card">'+head(j)+'<p class="muted">'+esc(j.id)+'</p>'+
+  textSection("Deskripsi Pekerjaan",j.full_description||j.description)+
+  listSection("Tanggung Jawab",j.responsibilities)+listSection("Kualifikasi",j.qualifications)+listSection("Keterampilan",j.skills)+
+  textSection("Persyaratan Pengalaman",j.experience_required)+textSection("Persyaratan Pendidikan",j.education_required)+
+  listSection("Izin Kerja dan Visa",["Work Permit: "+bool(j.work_permit),"S Pass: "+bool(j.s_pass),"Employment Pass: "+bool(j.employment_pass),"Visa Sponsorship: "+bool(j.visa_sponsorship)])+
+  listSection("Kewarganegaraan",j.eligible_nationalities)+textSection("Alamat",j.location_address||"Alamat lengkap belum tersedia.")+
+  '<div class="notice">Sebagian persyaratan merupakan perkiraan. Konfirmasikan gaji, kualifikasi, lokasi, dan kelayakan izin kerja kepada pemberi kerja.</div></article>';
+  $("pageTitle").textContent="Detail Pekerjaan";$("pageSubtitle").textContent=j.id;
+  $("filters").hidden=true;$("jobListPage").hidden=true;$("jobDetailPage").hidden=false;$("bottomAction").hidden=false;$("mainContent").scrollTop=0;
+}
+function back(){
+  $("pageTitle").textContent="Jobs Singapore";$("pageSubtitle").textContent="Daftar lowongan pekerjaan";
+  $("filters").hidden=false;$("jobListPage").hidden=false;$("jobDetailPage").hidden=true;$("bottomAction").hidden=true;$("mainContent").scrollTop=0;
+}
+[...new Set(jobs.map(j=>j.category).filter(Boolean))].sort().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("category").appendChild(o)});
+$("search").addEventListener("input",render);
+$("category").addEventListener("change",render);
+$("jobList").addEventListener("click",e=>{const b=e.target.closest("[data-job-id]");if(b)detail(b.dataset.jobId)});
+$("backButton").addEventListener("click",back);
+render();
+</script>
+</body>
+</html>
