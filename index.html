@@ -1,1437 +1,532 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0F766E" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>ASRI TRAVEL V2.1 — Mobile Travel Booking</title>
-
-  <!-- Fonts: Plus Jakarta Sans & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#F0FDFA',
-              100: '#CCFBF1',
-              500: '#14B8A6',
-              600: '#0D9488',
-              700: '#0F766E',
-              800: '#115E59',
-              900: '#134E4A',
-            },
-            accent: {
-              500: '#F59E0B',
-              600: '#D97706',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <title>Lakamistank</title>
 
   <style>
-    /* Strict Mobile-Only App Shell & Native Feel */
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100%;
-      background-color: #E2E8F0;
-      font-family: 'Inter', sans-serif;
-      color: #0F172A;
-      overflow-x: hidden;
-      overscroll-behavior-y: none;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
     }
 
-    #mobile-app-shell {
-      width: 100%;
-      max-width: 480px;
-      min-width: 320px;
-      min-height: 100dvh;
+    .container {
+      max-width: 500px;
       margin: 0 auto;
-      background-color: #F8FAFC;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 0 40px rgba(15, 23, 42, 0.12);
-      overflow-x: hidden;
+      padding: 24px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px #00000010;
     }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    h1 {
+      margin-top: 0;
+      font-size: 24px;
     }
 
-    .pt-safe { padding-top: max(12px, env(safe-area-inset-top)); }
-    .pb-safe { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
-    .bottom-nav-padding { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
-    .sticky-cta-padding { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
-
-    .screen-enter {
-      animation: screenFadeSlide 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes screenFadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
     }
 
-    .sheet-backdrop { transition: opacity 0.25s ease; }
-    .sheet-panel { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); max-width: 480px; margin: 0 auto; }
-
-    .ticket-cutout-left, .ticket-cutout-right {
-      position: absolute;
-      width: 22px;
-      height: 22px;
-      background-color: #F8FAFC;
-      border-radius: 9999px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 10;
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-bottom: 16px;
     }
-    .ticket-cutout-left { left: -11px; box-shadow: inset -2px 0 4px rgba(15, 23, 42, 0.06); }
-    .ticket-cutout-right { right: -11px; box-shadow: inset 2px 0 4px rgba(15, 23, 42, 0.06); }
 
-    .touch-target { min-height: 44px; min-width: 44px; }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
 
-    @media print {
-      body { background: #FFF; }
-      #mobile-app-shell { box-shadow: none; max-width: 100%; }
-      .no-print { display: none !important; }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .secondary {
+      margin-top: 12px;
+      background: #64748b;
+    }
+
+    .info {
+      padding: 12px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      overflow-wrap: anywhere;
+    }
+
+    #status {
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    #realtimeStatus {
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .success {
+      color: #15803d;
+    }
+
+    .error {
+      color: #dc2626;
+    }
+
+    [hidden] {
+      display: none !important;
     }
   </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
+  <main class="container">
+    <h1>Lakamistank</h1>
 
-  <!-- Mobile App Root Shell -->
-  <div id="mobile-app-shell">
+    <!-- STEP 1 -->
+    <section id="step1">
+      <h2>Step 1 — BUR</h2>
 
-    <!-- Compact Top App Bar (Always fixed on top) -->
-    <header id="app-header" class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 pt-safe pb-3 flex items-center justify-between no-print shadow-xs">
-      <div id="header-left" class="flex items-center gap-2.5 min-w-0"></div>
-      <div id="header-right" class="flex items-center gap-1.5 shrink-0"></div>
-    </header>
+      <form id="burForm">
+        <label for="burInput">BUR</label>
+        <input
+          id="burInput"
+          type="text"
+          placeholder="Masukkan BUR"
+          required
+        >
 
-    <div class="h-[65px] no-print"></div>
-
-    <div id="booking-stepper" class="hidden sticky top-[65px] z-40 bg-white border-b border-slate-200/80 px-4 py-2.5 no-print"></div>
-
-    <main id="app-main" class="flex-1 w-full overflow-x-hidden"></main>
-
-    <div id="sticky-cta-bar" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 pt-3 pb-safe shadow-[0_-6px_20px_rgba(15,23,42,0.06)] no-print"></div>
-
-    <nav id="bottom-nav" aria-label="Main Mobile Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 pt-1.5 pb-safe shadow-[0_-4px_16px_rgba(15,23,42,0.04)] no-print">
-      <div class="grid grid-cols-4 items-center">
-        <button type="button" onclick="navigateTab('home')" data-tab="home" class="nav-btn touch-target flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors">
-          <div class="nav-indicator w-10 h-7 rounded-full flex items-center justify-center mb-0.5 transition-colors">
-            <i data-lucide="home" class="w-5 h-5"></i>
-          </div>
-          <span class="text-[11px] font-semibold tracking-tight">Home</span>
+        <button id="saveBurButton" type="submit">
+          Simpan BUR
         </button>
+      </form>
+    </section>
 
-        <button type="button" onclick="navigateTab('explore')" data-tab="explore" class="nav-btn touch-target flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors">
-          <div class="nav-indicator w-10 h-7 rounded-full flex items-center justify-center mb-0.5 transition-colors">
-            <i data-lucide="compass" class="w-5 h-5"></i>
-          </div>
-          <span class="text-[11px] font-semibold tracking-tight">Explore</span>
-        </button>
+    <!-- STEP 2 -->
+    <section id="step2" hidden>
+      <h2>Step 2 — COLLY</h2>
 
-        <button type="button" onclick="navigateTab('bookings')" data-tab="bookings" class="nav-btn touch-target flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors relative">
-          <div class="nav-indicator w-10 h-7 rounded-full flex items-center justify-center mb-0.5 transition-colors">
-            <i data-lucide="ticket" class="w-5 h-5"></i>
-          </div>
-          <span id="booking-badge" class="hidden absolute top-1.5 right-5 w-2 h-2 rounded-full bg-amber-500 ring-2 ring-white"></span>
-          <span class="text-[11px] font-semibold tracking-tight">My Booking</span>
-        </button>
-
-        <button type="button" onclick="navigateTab('account')" data-tab="account" class="nav-btn touch-target flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors">
-          <div class="nav-indicator w-10 h-7 rounded-full flex items-center justify-center mb-0.5 transition-colors">
-            <i data-lucide="user" class="w-5 h-5"></i>
-          </div>
-          <span class="text-[11px] font-semibold tracking-tight">Account</span>
-        </button>
+      <div class="info">
+        <strong>BUR aktif:</strong>
+        <span id="activeBur"></span>
       </div>
-    </nav>
 
-    <!-- Bottom Sheet Modal -->
-    <div id="bottom-sheet-overlay" class="fixed inset-0 z-50 hidden no-print" role="dialog" aria-modal="true">
-      <div id="bottom-sheet-backdrop" onclick="closeBottomSheet()" class="sheet-backdrop fixed inset-0 bg-slate-900/50 backdrop-blur-[2px] opacity-0"></div>
-      <div id="bottom-sheet-panel" class="sheet-panel fixed bottom-0 left-0 right-0 bg-white rounded-t-3xl shadow-2xl translate-y-full flex flex-col max-h-[86dvh]">
-        <div class="w-full pt-3 pb-1 flex justify-center shrink-0" onclick="closeBottomSheet()">
-          <div class="w-10 h-1.5 rounded-full bg-slate-300"></div>
-        </div>
-        <div class="px-5 py-2.5 border-b border-slate-100 flex items-center justify-between shrink-0">
-          <h3 id="sheet-title" class="font-display font-bold text-base text-slate-900">Select Option</h3>
-          <button type="button" onclick="closeBottomSheet()" aria-label="Close modal" class="touch-target flex items-center justify-center -mr-2 text-slate-400 hover:text-slate-700 rounded-full">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-        <div id="sheet-body" class="px-5 py-4 overflow-y-auto flex-1 pb-safe"></div>
+      <div id="realtimeStatus" aria-live="polite">
+        Realtime: belum terhubung
       </div>
-    </div>
 
-    <!-- Onboarding Guide Modal (Interactive Swipe Tour) -->
-    <div id="guide-modal" class="fixed inset-0 z-50 flex items-center justify-center px-4 bg-slate-950/60 backdrop-blur-sm no-print">
-      <div class="bg-white rounded-3xl w-full max-w-[400px] overflow-hidden shadow-2xl screen-enter">
-        <div class="p-6 text-center">
-          <div id="guide-icon-box" class="w-16 h-16 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center mx-auto mb-4 shadow-sm">
-            <i data-lucide="compass" class="w-8 h-8"></i>
-          </div>
-          <span id="guide-step-tag" class="text-[11px] font-bold uppercase tracking-widest text-brand-700 bg-brand-50 px-3 py-1 rounded-full">Langkah 1 dari 3</span>
-          <h3 id="guide-title" class="font-display font-extrabold text-xl text-slate-900 mt-2">Cari Perjalanan</h3>
-          <p id="guide-desc" class="text-xs text-slate-600 mt-2 leading-relaxed">Pilih moda transportasi (Kereta, Pesawat, Shuttle, Kapal Cepat) dan tentukan rute perjalanan Anda dengan mudah.</p>
-        </div>
+      <form id="collyForm">
+        <label for="collyInput">COLLY</label>
+        <input
+          id="collyInput"
+          type="text"
+          placeholder="Masukkan COLLY"
+          required
+        >
 
-        <div class="px-6 pb-6 flex items-center justify-between gap-3">
-          <button type="button" onclick="dismissGuide()" class="touch-target text-xs font-semibold text-slate-400 hover:text-slate-700 px-3 py-2">Lewati</button>
-          <div class="flex gap-1.5" id="guide-dots">
-            <span class="w-6 h-2 rounded-full bg-brand-700"></span>
-            <span class="w-2 h-2 rounded-full bg-slate-200"></span>
-            <span class="w-2 h-2 rounded-full bg-slate-200"></span>
-          </div>
-          <button type="button" onclick="nextGuideStep()" class="touch-target px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-xs shadow-md shadow-brand-700/20">Lanjut</button>
-        </div>
-      </div>
-    </div>
+        <button id="saveCollyButton" type="submit">
+          Simpan COLLY
+        </button>
+      </form>
 
-    <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[448px] z-50 pointer-events-none flex flex-col gap-2 no-print"></div>
+      <button
+        id="changeBurButton"
+        class="secondary"
+        type="button"
+      >
+        Ganti BUR
+      </button>
+    </section>
 
-  </div>
+    <div id="status" role="status" aria-live="polite"></div>
+  </main>
 
-  <!-- Application Script -->
   <script>
-    const CITIES = [
-      { code: 'JKT', name: 'Jakarta', terminal: 'Gambir / Soekarno-Hatta', province: 'DKI Jakarta', popular: true },
-      { code: 'BDG', name: 'Bandung', terminal: 'Bandung Station / Pasteur', province: 'West Java', popular: true },
-      { code: 'YIA', name: 'Yogyakarta', terminal: 'Tugu Station / YIA Airport', province: 'DI Yogyakarta', popular: true },
-      { code: 'DPS', name: 'Denpasar, Bali', terminal: 'Ngurah Rai / Mengwi', province: 'Bali', popular: true },
-      { code: 'SUB', name: 'Surabaya', terminal: 'Gubeng / Juanda', province: 'East Java', popular: true },
-      { code: 'SRG', name: 'Semarang', terminal: 'Tawang Bank Jateng', province: 'Central Java', popular: false },
-      { code: 'MLG', name: 'Malang', terminal: 'Malang Kotabaru', province: 'East Java', popular: false },
-      { code: 'LBJ', name: 'Labuan Bajo', terminal: 'Komodo Harbor / Airport', province: 'East Nusa Tenggara', popular: true }
-    ];
+    // ========================================
+    // CONFIGURATION
+    // ========================================
 
-    const CATEGORIES = [
-      { id: 'train', label: 'Train', icon: 'train-front', badge: 'Fast' },
-      { id: 'flight', label: 'Flight', icon: 'plane', badge: 'Promo' },
-      { id: 'shuttle', label: 'Shuttle', icon: 'bus', badge: 'Door-to-Door' },
-      { id: 'ferry', label: 'Fast Boat', icon: 'ship', badge: 'Island' }
-    ];
+    const SUPABASE_URL =
+      "https://jvqrturbkgyxsycdcfwp.supabase.co";
 
-    const DESTINATIONS = [
-      { id: 'dest-yia', city: 'Yogyakarta', code: 'YIA', tagline: 'Royal Heritage & Culinary', priceFrom: 285000, rating: '4.9', gradient: 'from-teal-700 via-emerald-700 to-slate-900', badge: 'Top Pick' },
-      { id: 'dest-dps', city: 'Denpasar, Bali', code: 'DPS', tagline: 'Uluwatu Cliffs & Beach Clubs', priceFrom: 690000, rating: '4.9', gradient: 'from-amber-600 via-orange-700 to-slate-900', badge: '20% OFF' },
-      { id: 'dest-bdg', city: 'Bandung', code: 'BDG', tagline: 'Highland Coffee & Pine Forests', priceFrom: 135000, rating: '4.8', gradient: 'from-cyan-700 via-teal-800 to-slate-900', badge: 'Weekend' },
-      { id: 'dest-lbj', city: 'Labuan Bajo', code: 'LBJ', tagline: 'Padar Island & Komodo Sailing', priceFrom: 1150000, rating: '5.0', gradient: 'from-indigo-700 via-sky-800 to-slate-900', badge: 'Trending' }
-    ];
+    const SUPABASE_ANON_KEY =
+      "GANTI_DENGAN_ANON_KEY";
 
-    const PROMOS = [
-      { code: 'ASRI25', title: 'Payday Escape 25% Off', desc: 'Save up to IDR 150.000 on Executive Trains & Flights', discountType: 'percent', value: 0.25, maxDiscount: 150000, bg: 'from-teal-700 to-emerald-800' },
-      { code: 'HEMAT50', title: 'Flat IDR 50.000 Off', desc: 'Valid for all intercity shuttles & morning departures', discountType: 'flat', value: 50000, maxDiscount: 50000, bg: 'from-amber-600 to-orange-700' }
-    ];
+    const FUNCTION_URL =
+      `${SUPABASE_URL}/functions/v1/lakamistank`;
 
-    const SCHEDULE_TEMPLATES = {
-      train: [
-        { id: 'TR-101', operator: 'KAI Argo Parahyangan', code: 'KA-42', dep: '06:30', arr: '09:25', duration: '2h 55m', durationMins: 175, class: 'Executive', price: 250000, seats: 14, amenities: ['AC', 'Power Outlet', 'Reclining Seat', 'Cafe Car'] },
-        { id: 'TR-102', operator: 'Whoosh High-Speed', code: 'G-1018', dep: '08:15', arr: '09:02', duration: '0h 47m', durationMins: 47, class: 'First Class', price: 350000, seats: 6, amenities: ['350 km/h', 'Lounge Access', 'Snack Box', 'USB-C'] },
-        { id: 'TR-103', operator: 'KAI Taksaka Luxury', code: 'KA-68', dep: '10:40', arr: '16:55', duration: '6h 15m', durationMins: 375, class: 'Luxury Sleeper', price: 540000, seats: 4, amenities: ['Lie-Flat Pod', 'Hot Meal', 'IFE Screen', 'Blanket'] }
-      ],
-      flight: [
-        { id: 'FL-201', operator: 'Garuda Indonesia', code: 'GA-404', dep: '07:10', arr: '09:55', duration: '1h 45m', durationMins: 105, class: 'Economy Flex', price: 1180000, seats: 8, amenities: ['20kg Baggage', 'In-flight Meal', 'IFE'] },
-        { id: 'FL-202', operator: 'Citilink Green', code: 'QG-682', dep: '10:25', arr: '13:05', duration: '1h 40m', durationMins: 100, class: 'Economy', price: 795000, seats: 19, amenities: ['15kg Baggage', '7kg Cabin'] }
-      ],
-      shuttle: [
-        { id: 'SH-301', operator: 'DayTrans Executive', code: 'DT-09', dep: '06:00', arr: '09:15', duration: '3h 15m', durationMins: 195, class: 'Captain Seat', price: 135000, seats: 5, amenities: ['8-Seater HiAce', 'USB Charger', 'Mineral Water'] },
-        { id: 'SH-302', operator: 'Cititrans Premier', code: 'CT-14', dep: '09:30', arr: '12:40', duration: '3h 10m', durationMins: 190, class: 'Executive', price: 165000, seats: 7, amenities: ['Leg Rest', 'GPS Tracked', 'AC'] }
-      ],
-      ferry: [
-        { id: 'FR-401', operator: 'Eka Jaya Fast Boat', code: 'EJ-01', dep: '08:00', arr: '09:30', duration: '1h 30m', durationMins: 90, class: 'VIP Deck', price: 320000, seats: 15, amenities: ['Air Conditioned', 'Sun Deck', 'Life Jacket'] }
-      ]
-    };
+    const BUR_STORAGE_KEY = "lakamistank_bur";
 
-    const todayISO = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+    const supabaseClient = supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
 
-    const state = {
-      activeTab: 'home',
-      view: 'home',
-      search: {
-        category: 'train',
-        origin: CITIES[0],
-        destination: CITIES[2],
-        departDate: todayISO,
-        returnDate: '',
-        roundTrip: false,
-        passengers: { adult: 1, child: 0 }
-      },
-      filter: {
-        sortBy: 'recommended',
-        timeSlot: 'all',
-        seatClass: 'all'
-      },
-      selectedTrip: null,
-      selectedSeats: ['4A'],
-      bookingForm: {
-        contactName: 'Raka Pratama',
-        contactEmail: 'raka.pratama@asritravel.id',
-        contactPhone: '+62 812 8890 4412',
-        passengers: [{ title: 'Mr.', fullName: 'Raka Pratama', idNumber: '3174091205940002' }],
-        voucherCode: '',
-        discountAmount: 0
-      },
-      bookings: [
-        {
-          bookingRef: 'ASRI-89421',
-          status: 'CONFIRMED',
-          bookedAt: '10 Nov 2026, 14:20',
-          category: 'train',
-          operator: 'Whoosh High-Speed',
-          code: 'G-1018',
-          origin: CITIES[0],
-          destination: CITIES[1],
-          departDate: '2026-11-18',
-          dep: '08:15',
-          arr: '09:02',
-          duration: '0h 47m',
-          seatClass: 'First Class',
-          seats: ['2A'],
-          passengers: [{ title: 'Mr.', fullName: 'Raka Pratama', idNumber: '3174091205940002' }],
-          totalPaid: 350000,
-          paymentMethod: 'Supabase Edge Function'
-        }
-      ],
-      activeTicket: null,
-      summaryExpanded: false,
-      guideStep: 0
-    };
+    // ========================================
+    // STATE
+    // ========================================
 
-    const guideStepsData = [
-      { tag: 'Langkah 1 dari 3', title: 'Cari Perjalanan', desc: 'Pilih moda transportasi (Kereta, Pesawat, Shuttle, Kapal Cepat) dan tentukan rute perjalanan Anda dengan mudah.', icon: 'compass' },
-      { tag: 'Langkah 2 dari 3', title: 'Pilih & Booking Cepat', desc: 'Bandinkan jadwal, pilih kursi favorit Anda, dan masukkan data penumpang dengan proses yang sangat ringkas.', icon: 'ticket' },
-      { tag: 'Langkah 3 dari 3', title: 'E-Ticket QR Instan', desc: 'Bayar aman dengan integrasi Edge Function dan nikmati E-Ticket berstandar QR Code langsung di HP Anda.', icon: 'qr-code' }
-    ];
+    let currentBur = null;
+    let realtimeChannel = null;
+    let generation = 0;
+    let busy = false;
 
-    function formatIDR(num) {
-      return 'IDR ' + Math.round(num).toLocaleString('id-ID');
+    const step1 = document.getElementById("step1");
+    const step2 = document.getElementById("step2");
+
+    const burForm = document.getElementById("burForm");
+    const collyForm = document.getElementById("collyForm");
+
+    const burInput = document.getElementById("burInput");
+    const collyInput = document.getElementById("collyInput");
+
+    const activeBur = document.getElementById("activeBur");
+    const status = document.getElementById("status");
+
+    const realtimeStatus =
+      document.getElementById("realtimeStatus");
+
+    const saveBurButton =
+      document.getElementById("saveBurButton");
+
+    const saveCollyButton =
+      document.getElementById("saveCollyButton");
+
+    const changeBurButton =
+      document.getElementById("changeBurButton");
+
+    // ========================================
+    // UI
+    // ========================================
+
+    function showStatus(message, type = "") {
+      status.textContent = message;
+      status.className = type;
     }
 
-    function formatShortDate(isoStr) {
-      if (!isoStr) return 'Select date';
-      const d = new Date(isoStr + 'T00:00:00');
-      return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    function setBusy(value) {
+      busy = value;
+      saveBurButton.disabled = value;
+      saveCollyButton.disabled = value;
+      changeBurButton.disabled = value;
     }
 
-    function getTotalPassengers() {
-      return state.search.passengers.adult + state.search.passengers.child;
+    function showStep1() {
+      step1.hidden = false;
+      step2.hidden = true;
+
+      burInput.value = "";
+      collyInput.value = "";
+      activeBur.textContent = "";
     }
 
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const bg = type === 'success' ? 'bg-teal-800 text-white' : type === 'error' ? 'bg-rose-700 text-white' : 'bg-slate-900 text-white';
-      toast.className = `${bg} px-4 py-3 rounded-2xl shadow-lg text-xs font-medium flex items-center gap-2.5 transition-all duration-200 opacity-0 -translate-y-2`;
-      toast.innerHTML = `
-        <i data-lucide="${type === 'success' ? 'check-circle-2' : type === 'error' ? 'alert-circle' : 'info'}" class="w-4 h-4 shrink-0"></i>
-        <span class="flex-1 leading-snug">${message}</span>
-      `;
-      container.appendChild(toast);
-      lucide.createIcons();
+    function showStep2(bur) {
+      step1.hidden = true;
+      step2.hidden = false;
 
-      requestAnimationFrame(() => {
-        toast.classList.remove('opacity-0', '-translate-y-2');
+      activeBur.textContent = bur;
+      collyInput.value = "";
+    }
+
+    // ========================================
+    // EDGE FUNCTION
+    // ========================================
+
+    async function callFunction(payload) {
+      const response = await fetch(FUNCTION_URL, {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+        },
+
+        body: JSON.stringify(payload)
       });
 
-      setTimeout(() => {
-        toast.classList.add('opacity-0', '-translate-y-2');
-        setTimeout(() => toast.remove(), 220);
-      }, 2600);
-    }
+      const result = await response.json();
 
-    function syncPassengerFormArray() {
-      const total = getTotalPassengers();
-      while (state.bookingForm.passengers.length < total) {
-        state.bookingForm.passengers.push({ title: 'Mr.', fullName: '', idNumber: '' });
-      }
-      if (state.bookingForm.passengers.length > total) {
-        state.bookingForm.passengers = state.bookingForm.passengers.slice(0, total);
-      }
-      const seatLetters = ['A', 'B', 'C', 'D'];
-      const updatedSeats = [];
-      for (let i = 0; i < total; i++) {
-        updatedSeats.push(state.selectedSeats[i] || `${4 + Math.floor(i / 4)}${seatLetters[i % 4]}`);
-      }
-      state.selectedSeats = updatedSeats;
-    }
-
-    // Guide Modal Controller
-    function updateGuideModal() {
-      const data = guideStepsData[state.guideStep];
-      document.getElementById('guide-step-tag').innerText = data.tag;
-      document.getElementById('guide-title').innerText = data.title;
-      document.getElementById('guide-desc').innerText = data.desc;
-      document.getElementById('guide-icon-box').innerHTML = `<i data-lucide="${data.icon}" class="w-8 h-8"></i>`;
-      
-      const dotsContainer = document.getElementById('guide-dots');
-      dotsContainer.innerHTML = guideStepsData.map((_, i) => `
-        <span class="${i === state.guideStep ? 'w-6 h-2 bg-brand-700' : 'w-2 h-2 bg-slate-200'} rounded-full transition-all duration-200"></span>
-      `).join('');
-      lucide.createIcons();
-    }
-
-    function nextGuideStep() {
-      if (state.guideStep < guideStepsData.length - 1) {
-        state.guideStep++;
-        updateGuideModal();
-      } else {
-        dismissGuide();
-      }
-    }
-
-    function dismissGuide() {
-      document.getElementById('guide-modal').classList.add('hidden');
-      showToast('Selamat datang di ASRI Travel V2.1!', 'success');
-    }
-
-    // Navigation & Shell
-    function updateShellChrome() {
-      const headerLeft = document.getElementById('header-left');
-      const headerRight = document.getElementById('header-right');
-      const stepper = document.getElementById('booking-stepper');
-      const ctaBar = document.getElementById('sticky-cta-bar');
-      const bottomNav = document.getElementById('bottom-nav');
-
-      // Update bottom nav indicators
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const tab = btn.getAttribute('data-tab');
-        const indicator = btn.querySelector('.nav-indicator');
-        const label = btn.querySelector('span');
-        if (tab === state.activeTab && ['home', 'explore', 'bookings', 'account'].includes(state.view)) {
-          indicator.className = 'nav-indicator w-10 h-7 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center mb-0.5 transition-colors';
-          label.className = 'text-[11px] font-bold text-brand-800 tracking-tight';
-        } else {
-          indicator.className = 'nav-indicator w-10 h-7 rounded-full text-slate-400 flex items-center justify-center mb-0.5 transition-colors';
-          label.className = 'text-[11px] font-semibold text-slate-500 tracking-tight';
-        }
-      });
-
-      // Booking badge
-      const badge = document.getElementById('booking-badge');
-      if (state.bookings.length > 0) badge.classList.remove('hidden');
-      else badge.classList.add('hidden');
-
-      // Header Left Slot
-      if (['home', 'explore', 'bookings', 'account'].includes(state.view)) {
-        headerLeft.innerHTML = `
-          <div class="w-8 h-8 rounded-xl bg-brand-700 text-white font-display font-extrabold text-sm flex items-center justify-center shadow-xs">A</div>
-          <div>
-            <h1 class="font-display font-extrabold text-sm text-slate-900 tracking-tight">ASRI TRAVEL</h1>
-            <p class="text-[10px] text-slate-500 font-medium">Mobile Exclusive V2.1</p>
-          </div>
-        `;
-      } else {
-        let backTarget = 'home';
-        if (state.view === 'detail') backTarget = 'results';
-        else if (state.view === 'passenger') backTarget = 'detail';
-        else if (state.view === 'summary') backTarget = 'passenger';
-        else if (state.view === 'eticket') backTarget = 'bookings';
-        else if (state.view === 'confirmation') backTarget = 'home';
-
-        headerLeft.innerHTML = `
-          <button type="button" onclick="goBackFromView('${backTarget}')" class="touch-target flex items-center gap-1.5 text-slate-800 font-semibold text-xs -ml-1">
-            <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-700">
-              <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            </div>
-            <span>Back</span>
-          </button>
-        `;
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || "Gagal menyimpan data."
+        );
       }
 
-      // Header Right Slot
-      if (['home', 'explore'].includes(state.view)) {
-        headerRight.innerHTML = `
-          <div class="flex items-center gap-1 bg-brand-50 border border-brand-200/80 px-2.5 py-1 rounded-full">
-            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-700"></i>
-            <span class="text-[11px] font-bold text-brand-800">${state.search.origin.code}</span>
-          </div>
-        `;
-      } else {
-        headerRight.innerHTML = `
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 uppercase tracking-wider">${state.view}</span>
-        `;
+      return result;
+    }
+
+    // ========================================
+    // REALTIME
+    // ========================================
+
+    async function stopRealtime() {
+      generation++;
+
+      if (realtimeChannel) {
+        const oldChannel = realtimeChannel;
+        realtimeChannel = null;
+
+        await supabaseClient.removeChannel(oldChannel);
       }
 
-      // Stepper & CTA
-      const bookingFlowViews = ['results', 'detail', 'passenger', 'summary', 'confirmation'];
-      if (bookingFlowViews.includes(state.view)) {
-        stepper.classList.remove('hidden');
-        renderStepperContent(stepper);
-        bottomNav.classList.add('hidden');
-      } else {
-        stepper.classList.add('hidden');
-        bottomNav.classList.remove('hidden');
-      }
+      realtimeStatus.textContent =
+        "Realtime: belum terhubung";
 
-      renderStickyCta(ctaBar);
+      realtimeStatus.className = "";
     }
 
-    function renderStepperContent(container) {
-      const steps = ['Search', 'Results', 'Detail', 'Passenger', 'Payment'];
-      let activeIdx = 0;
-      if (state.view === 'results') activeIdx = 1;
-      if (state.view === 'detail') activeIdx = 2;
-      if (state.view === 'passenger') activeIdx = 3;
-      if (state.view === 'summary' || state.view === 'confirmation') activeIdx = 4;
-
-      container.innerHTML = `
-        <div class="flex items-center justify-between text-[11px] font-semibold">
-          ${steps.map((st, i) => `
-            <div class="flex items-center gap-1.5 ${i <= activeIdx ? 'text-brand-700 font-bold' : 'text-slate-400'}">
-              <div class="w-5 h-5 rounded-full ${i <= activeIdx ? 'bg-brand-700 text-white' : 'bg-slate-200 text-slate-600'} flex items-center justify-center text-[10px]">
-                ${i + 1}
-              </div>
-              <span class="hidden sm:inline">${st}</span>
-            </div>
-            ${i < steps.length - 1 ? '<div class="w-4 h-0.5 bg-slate-200"></div>' : ''}
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function renderStickyCta(container) {
-      const trip = state.selectedTrip;
-      const paxCount = getTotalPassengers();
-
-      if (state.view === 'detail' && trip) {
-        const subtotal = trip.price * paxCount;
-        container.classList.remove('hidden');
-        container.innerHTML = `
-          <div class="flex items-center justify-between gap-3">
-            <div>
-              <p class="text-[11px] text-slate-500 font-medium">Total (${paxCount} Pax)</p>
-              <p class="font-display font-extrabold text-base text-slate-900">${formatIDR(subtotal)}</p>
-            </div>
-            <button type="button" onclick="proceedToPassenger()" class="touch-target px-6 py-3 rounded-2xl bg-brand-700 hover:bg-brand-800 active:scale-[0.98] text-white font-semibold text-sm shadow-md shadow-brand-700/20 flex items-center gap-2 transition">
-              <span>Continue</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-        `;
-      } else if (state.view === 'passenger') {
-        container.classList.remove('hidden');
-        container.innerHTML = `
-          <button type="button" onclick="submitPassengerForm()" class="touch-target w-full py-3.5 rounded-2xl bg-brand-700 hover:bg-brand-800 active:scale-[0.98] text-white font-semibold text-sm shadow-md shadow-brand-700/20 flex items-center justify-center gap-2 transition">
-            <span>Review Booking</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-        `;
-      } else if (state.view === 'summary' && trip) {
-        const grandTotal = calculateGrandTotal();
-        container.classList.remove('hidden');
-        container.innerHTML = `
-          <div class="flex items-center justify-between gap-3">
-            <div>
-              <p class="text-[11px] text-slate-500 font-medium">Amount Due</p>
-              <p class="font-display font-extrabold text-base text-brand-800">${formatIDR(grandTotal)}</p>
-            </div>
-            <button type="button" onclick="processMockPayment()" class="touch-target px-6 py-3 rounded-2xl bg-accent-500 hover:bg-accent-600 active:scale-[0.98] text-slate-950 font-bold text-sm shadow-md shadow-amber-500/25 flex items-center gap-2 transition">
-              <i data-lucide="lock" class="w-4 h-4"></i>
-              <span>Pay Now via API</span>
-            </button>
-          </div>
-        `;
-      } else if (state.view === 'confirmation') {
-        container.classList.remove('hidden');
-        container.innerHTML = `
-          <button type="button" onclick="openActiveTicket()" class="touch-target w-full py-3.5 rounded-2xl bg-brand-700 hover:bg-brand-800 active:scale-[0.98] text-white font-semibold text-sm shadow-md shadow-brand-700/20 flex items-center justify-center gap-2 transition">
-            <i data-lucide="qr-code" class="w-4 h-4"></i>
-            <span>View Mobile E-Ticket</span>
-          </button>
-        `;
-      } else {
-        container.classList.add('hidden');
-      }
-    }
-
-    function calculateGrandTotal() {
-      const trip = state.selectedTrip;
-      if (!trip) return 0;
-      const base = trip.price * getTotalPassengers();
-      const service = 12500;
-      const disc = state.bookingForm.discountAmount || 0;
-      return Math.max(0, base + service - disc);
-    }
-
-    function navigateTab(tab) {
-      state.activeTab = tab;
-      state.view = tab;
-      renderApp();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function navigateView(v) {
-      state.view = v;
-      renderApp();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function goBackFromView(target) {
-      navigateView(target);
-    }
-
-    // View Renderers
-    function renderApp() {
-      updateShellChrome();
-      const main = document.getElementById('app-main');
-
-      switch (state.view) {
-        case 'home': main.innerHTML = renderHomeView(); break;
-        case 'explore': main.innerHTML = renderExploreView(); break;
-        case 'bookings': main.innerHTML = renderBookingsView(); break;
-        case 'account': main.innerHTML = renderAccountView(); break;
-        case 'results': main.innerHTML = renderResultsView(); break;
-        case 'detail': main.innerHTML = renderDetailView(); break;
-        case 'passenger': main.innerHTML = renderPassengerView(); break;
-        case 'summary': main.innerHTML = renderSummaryView(); break;
-        case 'confirmation': main.innerHTML = renderConfirmationView(); break;
-        case 'eticket': main.innerHTML = renderEticketView(); break;
-      }
-      lucide.createIcons();
-    }
-
-    // VIEW 1: MOBILE HOMEPAGE
-    function renderHomeView() {
-      const paxTotal = getTotalPassengers();
-      return `
-        <div class="screen-enter bottom-nav-padding px-4 pt-4 flex flex-col gap-4">
-          <!-- Promotional Hero Banner -->
-          <div class="relative rounded-3xl bg-gradient-to-br from-brand-700 via-brand-800 to-slate-900 text-white p-5 overflow-hidden shadow-md">
-            <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-white/10 blur-xl"></div>
-            <span class="inline-block text-[10px] font-bold uppercase tracking-widest bg-white/20 px-2.5 py-1 rounded-full mb-2">ASRI V2.1 Mobile</span>
-            <h2 class="font-display font-extrabold text-xl leading-tight">Jelajahi Indonesia Tanpa Batas</h2>
-            <p class="text-xs text-brand-100 mt-1 max-w-[240px]">Pesan Kereta, Pesawat, Shuttle & Kapal dalam satu genggaman.</p>
-            <button type="button" onclick="openGuideModalDirect()" class="mt-3.5 inline-flex items-center gap-1.5 text-xs font-semibold bg-white text-slate-900 px-3 py-1.5 rounded-xl shadow-xs">
-              <i data-lucide="help-circle" class="w-3.5 h-3.5 text-brand-700"></i>
-              <span>Panduan Penggunaan</span>
-            </button>
-          </div>
-
-          <!-- Horizontal Transport Category Selector -->
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-display font-bold text-xs text-slate-500 uppercase tracking-wider">Moda Transportasi</h3>
-            </div>
-            <div class="grid grid-cols-4 gap-2">
-              ${CATEGORIES.map(cat => `
-                <button type="button" onclick="setSearchCategory('${cat.id}')" class="touch-target p-2.5 rounded-2xl border ${state.search.category === cat.id ? 'bg-brand-50 border-brand-700 text-brand-800 shadow-xs' : 'bg-white border-slate-200 text-slate-700'} flex flex-col items-center justify-center gap-1 transition">
-                  <i data-lucide="${cat.icon}" class="w-5 h-5 ${state.search.category === cat.id ? 'text-brand-700' : 'text-slate-500'}"></i>
-                  <span class="text-[11px] font-semibold">${cat.label}</span>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- Large Travel Search Widget (Thumb Friendly) -->
-          <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-sm flex flex-col gap-3">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-              <div onclick="openDestinationSheet('origin')" class="flex-1 cursor-pointer pr-2">
-                <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Dari</span>
-                <p class="font-display font-extrabold text-sm text-slate-900 truncate">${state.search.origin.name}</p>
-                <p class="text-[10px] text-slate-500 truncate">${state.search.origin.code} - ${state.search.origin.terminal}</p>
-              </div>
-              <button type="button" onclick="swapOriginDestination()" class="touch-target w-9 h-9 rounded-full bg-brand-50 text-brand-700 border border-brand-200 flex items-center justify-center shrink-0 active:scale-90 transition">
-                <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
-              </button>
-              <div onclick="openDestinationSheet('destination')" class="flex-1 cursor-pointer pl-2 text-right">
-                <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Ke</span>
-                <p class="font-display font-extrabold text-sm text-slate-900 truncate">${state.search.destination.name}</p>
-                <p class="text-[10px] text-slate-500 truncate">${state.search.destination.code} - ${state.search.destination.terminal}</p>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2">
-              <div onclick="openDateSheet()" class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
-                <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Tanggal Berangkat</span>
-                <p class="font-display font-bold text-xs text-slate-900 mt-0.5">${formatShortDate(state.search.departDate)}</p>
-              </div>
-              <div onclick="openPassengerSheet()" class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
-                <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Penumpang</span>
-                <p class="font-display font-bold text-xs text-slate-900 mt-0.5">${paxTotal} Penumpang</p>
-              </div>
-            </div>
-
-            <button type="button" onclick="executeSearch()" class="touch-target w-full py-3.5 rounded-2xl bg-brand-700 hover:bg-brand-800 active:scale-[0.98] text-white font-display font-bold text-sm shadow-md shadow-brand-700/25 flex items-center justify-center gap-2 transition">
-              <i data-lucide="search" class="w-4 h-4"></i>
-              <span>Cari Tiket Sekarang</span>
-            </button>
-          </div>
-
-          <!-- Horizontally Scrollable Destination Cards -->
-          <div>
-            <div class="flex items-center justify-between mb-2.5">
-              <h3 class="font-display font-bold text-xs text-slate-500 uppercase tracking-wider">Destinasi Populer</h3>
-            </div>
-            <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
-              ${DESTINATIONS.map(d => `
-                <div onclick="selectDestinationCard('${d.code}')" class="shrink-0 w-[170px] h-[210px] rounded-3xl bg-gradient-to-br ${d.gradient} p-4 flex flex-col justify-between text-white relative overflow-hidden cursor-pointer shadow-sm active:scale-95 transition">
-                  <div class="absolute inset-0 bg-black/15"></div>
-                  <div class="relative z-10 flex justify-between items-start">
-                    <span class="text-[10px] font-bold bg-white/20 backdrop-blur-md px-2 py-0.5 rounded-full">${d.badge}</span>
-                    <span class="text-xs font-bold flex items-center gap-1"><i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>${d.rating}</span>
-                  </div>
-                  <div class="relative z-10">
-                    <h4 class="font-display font-bold text-base leading-tight">${d.city}</h4>
-                    <p class="text-[11px] text-slate-200 mt-0.5 line-clamp-1">${d.tagline}</p>
-                    <p class="text-xs font-extrabold text-amber-300 mt-2">Mulai ${formatIDR(d.priceFrom)}</p>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- Promotional Offers -->
-          <div>
-            <div class="flex items-center justify-between mb-2.5">
-              <h3 class="font-display font-bold text-xs text-slate-500 uppercase tracking-wider">Promo Spesial</h3>
-            </div>
-            <div class="flex flex-col gap-2.5">
-              ${PROMOS.map(p => `
-                <div class="rounded-2xl bg-gradient-to-r ${p.bg} text-white p-4 flex items-center justify-between shadow-xs">
-                  <div>
-                    <span class="text-[10px] font-bold bg-white/20 px-2 py-0.5 rounded-full uppercase">${p.code}</span>
-                    <h4 class="font-display font-bold text-sm mt-1">${p.title}</h4>
-                    <p class="text-[11px] text-slate-100 mt-0.5">${p.desc}</p>
-                  </div>
-                  <button type="button" onclick="copyText('${p.code}', 'Kode promo ${p.code} disalin!')" class="touch-target px-3 py-2 rounded-xl bg-white text-slate-900 font-bold text-xs shrink-0 shadow-sm active:scale-95">Salin</button>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // VIEW 2: EXPLORE
-    function renderExploreView() {
-      return `
-        <div class="screen-enter bottom-nav-padding px-4 pt-4 flex flex-col gap-4">
-          <div>
-            <h2 class="font-display font-extrabold text-xl text-slate-900">Jelajah Nusantara</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Rekomendasi rute favorit wisatawan Indonesia.</p>
-          </div>
-
-          <div class="flex flex-col gap-3">
-            ${DESTINATIONS.map(d => `
-              <div class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs">
-                <div class="h-36 bg-gradient-to-br ${d.gradient} p-4 flex flex-col justify-between text-white relative">
-                  <div class="flex justify-between items-start">
-                    <span class="text-[10px] font-bold bg-white/20 px-2.5 py-1 rounded-full">${d.badge}</span>
-                    <span class="text-xs font-bold flex items-center gap-1"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>${d.rating}</span>
-                  </div>
-                  <div>
-                    <h3 class="font-display font-extrabold text-lg">${d.city}</h3>
-                    <p class="text-xs text-slate-200">${d.tagline}</p>
-                  </div>
-                </div>
-                <div class="p-4 flex items-center justify-between">
-                  <div>
-                    <span class="text-[10px] text-slate-400 font-medium">Mulai dari</span>
-                    <p class="font-display font-extrabold text-base text-brand-800">${formatIDR(d.priceFrom)}</p>
-                  </div>
-                  <button type="button" onclick="selectDestinationCard('${d.code}')" class="touch-target px-4 py-2.5 rounded-xl bg-brand-700 text-white font-semibold text-xs shadow-sm active:scale-95">Cari Rute</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    // VIEW 3: MY BOOKING
-    function renderBookingsView() {
-      return `
-        <div class="screen-enter bottom-nav-padding px-4 pt-4 flex flex-col gap-3.5">
-          <div>
-            <h2 class="font-display font-extrabold text-xl text-slate-900">Pesanan Saya</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Riwayat tiket dan E-Ticket aktif Anda.</p>
-          </div>
-
-          ${state.bookings.length === 0 ? `
-            <div class="bg-white rounded-3xl border border-slate-200 p-8 text-center mt-6">
-              <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-                <i data-lucide="ticket" class="w-7 h-7"></i>
-              </div>
-              <h3 class="font-display font-bold text-base text-slate-900">Belum Ada Pesanan</h3>
-              <p class="text-xs text-slate-500 mt-1">Pesan perjalanan pertama Anda sekarang.</p>
-            </div>
-          ` : `
-            <div class="flex flex-col gap-3">
-              ${state.bookings.map((bk, i) => `
-                <div onclick="viewBookingTicket(${i})" class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-xs cursor-pointer active:scale-[0.99] transition">
-                  <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                    <span class="text-xs font-mono font-bold text-brand-700">${bk.bookingRef}</span>
-                    <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full">${bk.status}</span>
-                  </div>
-                  <div class="py-3 flex flex-col gap-1">
-                    <h3 class="font-display font-bold text-sm text-slate-900">${bk.origin.name} → ${bk.destination.name}</h3>
-                    <p class="text-xs text-slate-500">${bk.operator} (${bk.seatClass})</p>
-                    <p class="text-xs font-medium text-slate-600 mt-1">${formatShortDate(bk.departDate)} • ${bk.dep}</p>
-                  </div>
-                  <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span class="font-bold text-slate-900">${formatIDR(bk.totalPaid)}</span>
-                    <span class="font-semibold text-brand-700 flex items-center gap-1">Buka E-Ticket <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></span>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          `}
-        </div>
-      `;
-    }
-
-    // VIEW 4: ACCOUNT
-    function renderAccountView() {
-      return `
-        <div class="screen-enter bottom-nav-padding px-4 pt-4 flex flex-col gap-4">
-          <div>
-            <h2 class="font-display font-extrabold text-xl text-slate-900">Profil Akun</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Kelola informasi pribadi dan preferensi perjalanan.</p>
-          </div>
-
-          <div class="bg-white rounded-3xl border border-slate-200/90 p-4 flex items-center gap-3.5 shadow-xs">
-            <div class="w-14 h-14 rounded-2xl bg-brand-700 text-white font-display font-extrabold text-xl flex items-center justify-center shrink-0">RP</div>
-            <div>
-              <h3 class="font-display font-bold text-base text-slate-900">Raka Pratama</h3>
-              <p class="text-xs text-slate-500">raka.pratama@asritravel.id</p>
-              <p class="text-[11px] font-semibold text-brand-700 mt-1">+62 812 8890 4412</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs">
-            <button type="button" onclick="openGuideModalDirect()" class="touch-target w-full px-4 py-3.5 flex items-center justify-between text-left border-b border-slate-100">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center"><i data-lucide="help-circle" class="w-4 h-4"></i></div>
-                <span class="text-xs font-semibold text-slate-800">Panduan Penggunaan Aplikasi</span>
-              </div>
-              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-            </button>
-            <button type="button" onclick="showToast('ASRI Travel V2.1 Mobile Native', 'info')" class="touch-target w-full px-4 py-3.5 flex items-center justify-between text-left">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center"><i data-lucide="info" class="w-4 h-4"></i></div>
-                <span class="text-xs font-semibold text-slate-800">Tentang ASRI Travel</span>
-              </div>
-              <span class="text-xs font-mono text-slate-400">v2.1</span>
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    // VIEW 5: RESULTS
-    function renderResultsView() {
-      const list = SCHEDULE_TEMPLATES[state.search.category] || SCHEDULE_TEMPLATES.train;
-      return `
-        <div class="screen-enter bottom-nav-padding px-4 pt-4 flex flex-col gap-3">
-          <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex items-center justify-between shadow-xs">
-            <div>
-              <h3 class="font-display font-bold text-sm text-slate-900">${state.search.origin.name} → ${state.search.destination.name}</h3>
-              <p class="text-xs text-slate-500">${formatShortDate(state.search.departDate)} • ${getTotalPassengers()} Pax</p>
-            </div>
-            <button type="button" onclick="navigateView('home')" class="touch-target px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs">Ubah</button>
-          </div>
-
-          <div class="flex flex-col gap-3 mt-1">
-            ${list.map(tr => `
-              <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-xs flex flex-col gap-3">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider bg-brand-50 text-brand-700 px-2.5 py-1 rounded-full">${tr.operator}</span>
-                    <span class="text-[10px] font-mono text-slate-400 ml-1.5">${tr.code}</span>
-                  </div>
-                  <span class="text-xs font-semibold text-slate-600">${tr.class}</span>
-                </div>
-
-                <div class="flex items-center justify-between">
-                  <div>
-                    <p class="font-display font-extrabold text-base text-slate-900">${tr.dep}</p>
-                    <p class="text-[10px] text-slate-500">${state.search.origin.code}</p>
-                  </div>
-                  <div class="flex flex-col items-center">
-                    <span class="text-[10px] text-slate-400">${tr.duration}</span>
-                    <div class="w-16 h-0.5 bg-slate-200 my-1 relative"></div>
-                    <span class="text-[10px] text-emerald-700 font-semibold">${tr.seats} kursi</span>
-                  </div>
-                  <div class="text-right">
-                    <p class="font-display font-extrabold text-base text-slate-900">${tr.arr}</p>
-                    <p class="text-[10px] text-slate-500">${state.search.destination.code}</p>
-                  </div>
-                </div>
-
-                <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <div>
-                    <span class="text-[10px] text-slate-400">Harga per pax</span>
-                    <p class="font-display font-extrabold text-base text-brand-800">${formatIDR(tr.price)}</p>
-                  </div>
-                  <button type="button" onclick="selectTripResult('${tr.id}')" class="touch-target px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-xs shadow-sm active:scale-95">Pilih</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    // VIEW 6: TRIP DETAIL & SEAT SELECTION
-    function renderDetailView() {
-      const trip = state.selectedTrip;
-      if (!trip) return '';
-      const seatLetters = ['A', 'B', 'C', 'D'];
-      return `
-        <div class="screen-enter sticky-cta-padding px-4 pt-4 flex flex-col gap-3.5">
-          <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-xs">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700">${trip.operator} (${trip.code})</span>
-            <h2 class="font-display font-extrabold text-lg text-slate-900 mt-1">${state.search.origin.name} → ${state.search.destination.name}</h2>
-            <p class="text-xs text-slate-500 mt-0.5">${formatShortDate(state.search.departDate)} • ${trip.dep} - ${trip.arr}</p>
-
-            <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-              ${trip.amenities.map(a => `
-                <span class="text-[11px] bg-slate-100 text-slate-700 px-2.5 py-1 rounded-xl font-medium">${a}</span>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-xs">
-            <h3 class="font-display font-bold text-sm text-slate-900 mb-2">Pilih Kursi (${state.selectedSeats.join(', ')})</h3>
-            <div class="grid grid-cols-4 gap-2">
-              ${Array.from({length: 16}).map((_, i) => {
-                const row = Math.floor(i / 4) + 1;
-                const seatName = `${row}${seatLetters[i % 4]}`;
-                const isSelected = state.selectedSeats.includes(seatName);
-                return `
-                  <button type="button" onclick="toggleSeatSelection('${seatName}')" class="touch-target py-2.5 rounded-xl font-mono text-xs font-bold border transition ${isSelected ? 'bg-brand-700 text-white border-brand-700 shadow-xs' : 'bg-slate-50 border-slate-200 text-slate-700'}">
-                    ${seatName}
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // VIEW 7: PASSENGER INFORMATION
-    function renderPassengerView() {
-      syncPassengerFormArray();
-      return `
-        <div class="screen-enter sticky-cta-padding px-4 pt-4 flex flex-col gap-3.5">
-          <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-xs">
-            <h3 class="font-display font-bold text-sm text-slate-900 mb-2">Kontak Pemesan</h3>
-            <div class="flex flex-col gap-2.5 text-xs">
-              <div>
-                <label class="block text-slate-500 mb-1">Nama Lengkap</label>
-                <input type="text" value="${state.bookingForm.contactName}" onchange="state.bookingForm.contactName=this.value" class="touch-target w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900" />
-              </div>
-              <div>
-                <label class="block text-slate-500 mb-1">Email</label>
-                <input type="email" value="${state.bookingForm.contactEmail}" onchange="state.bookingForm.contactEmail=this.value" class="touch-target w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900" />
-              </div>
-            </div>
-          </div>
-
-          ${state.bookingForm.passengers.map((p, idx) => `
-            <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-xs">
-              <h3 class="font-display font-bold text-sm text-slate-900 mb-2">Penumpang ${idx + 1} (Kursi: ${state.selectedSeats[idx] || 'A1'})</h3>
-              <div class="flex flex-col gap-2.5 text-xs">
-                <div>
-                  <label class="block text-slate-500 mb-1">Nama Sesuai KTP/Paspor</label>
-                  <input type="text" value="${p.fullName}" onchange="state.bookingForm.passengers[${idx}].fullName=this.value" placeholder="Contoh: Raka Pratama" class="touch-target w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900" />
-                </div>
-                <div>
-                  <label class="block text-slate-500 mb-1">Nomor Identitas (KTP)</label>
-                  <input type="text" value="${p.idNumber}" onchange="state.bookingForm.passengers[${idx}].idNumber=this.value" placeholder="31740xxxxxxxxxxx" class="touch-target w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900" />
-                </div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    // VIEW 8: SUMMARY & EDGE FUNCTION CHECKOUT
-    function renderSummaryView() {
-      const trip = state.selectedTrip;
-      if (!trip) return '';
-      const paxCount = getTotalPassengers();
-      const baseFare = trip.price * paxCount;
-      const serviceFee = 12500;
-      const total = calculateGrandTotal();
-
-      return `
-        <div class="screen-enter sticky-cta-padding px-4 pt-4 flex flex-col gap-3.5">
-          <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-xs">
-            <button type="button" onclick="toggleSummaryDetails()" class="touch-target w-full flex items-center justify-between text-left">
-              <div>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700">Ringkasan Perjalanan</span>
-                <h3 class="font-display font-extrabold text-base text-slate-900">${state.search.origin.name} → ${state.search.destination.name}</h3>
-                <p class="text-xs text-slate-500">${formatShortDate(state.search.departDate)} • ${trip.dep} • ${paxCount} Pax</p>
-              </div>
-              <div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
-                <i data-lucide="${state.summaryExpanded ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
-              </div>
-            </button>
-
-            ${state.summaryExpanded ? `
-              <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 flex flex-col gap-2">
-                <div class="flex justify-between">
-                  <span>Operator</span>
-                  <span class="font-semibold text-slate-900">${trip.operator} (${trip.class})</span>
-                </div>
-                <div class="flex justify-between">
-                  <span>Kursi</span>
-                  <span class="font-semibold text-brand-700">${state.selectedSeats.join(', ')}</span>
-                </div>
-              </div>
-            ` : ''}
-          </div>
-
-          <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-xs">
-            <label class="block font-display font-bold text-sm text-slate-900 mb-2">Kode Promo</label>
-            <div class="flex gap-2">
-              <input type="text" id="voucher-input" value="${state.bookingForm.voucherCode}" placeholder="ASRI25 / HEMAT50" class="touch-target flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm uppercase font-mono text-slate-900" />
-              <button type="button" onclick="applyVoucherCode()" class="touch-target px-4 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-xs">Pakai</button>
-            </div>
-            <div class="flex gap-2 mt-2">
-              <button type="button" onclick="quickFillVoucher('ASRI25')" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-brand-50 text-brand-700">ASRI25</button>
-              <button type="button" onclick="quickFillVoucher('HEMAT50')" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-amber-50 text-amber-700">HEMAT50</button>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-xs flex flex-col gap-2.5 text-xs">
-            <h3 class="font-display font-bold text-sm text-slate-900 mb-0.5">Rincian Harga</h3>
-            <div class="flex justify-between text-slate-600">
-              <span>Tiket (${paxCount}x ${formatIDR(trip.price)})</span>
-              <span class="font-semibold text-slate-900">${formatIDR(baseFare)}</span>
-            </div>
-            <div class="flex justify-between text-slate-600">
-              <span>Biaya Layanan & Asuransi</span>
-              <span class="font-semibold text-slate-900">${formatIDR(serviceFee)}</span>
-            </div>
-            ${state.bookingForm.discountAmount > 0 ? `
-              <div class="flex justify-between text-emerald-700 font-semibold">
-                <span>Diskon Promo</span>
-                <span>- ${formatIDR(state.bookingForm.discountAmount)}</span>
-              </div>
-            ` : ''}
-            <div class="pt-2.5 border-t border-slate-100 flex justify-between items-center">
-              <span class="font-display font-bold text-sm text-slate-900">Total Pembayaran</span>
-              <span class="font-display font-extrabold text-base text-brand-800">${formatIDR(total)}</span>
-            </div>
-          </div>
-
-          <div class="bg-brand-50 border border-brand-200/70 rounded-2xl p-3.5 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center shrink-0">
-              <i data-lucide="shield-check" class="w-4 h-4"></i>
-            </div>
-            <div>
-              <p class="font-display font-bold text-xs text-brand-900">Edge Function Payment Gateway</p>
-              <p class="text-[11px] text-brand-700">Invoice dibuat aman via Supabase Edge Function.</p>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // VIEW 9: CONFIRMATION
-    function renderConfirmationView() {
-      const bk = state.activeTicket;
-      if (!bk) return '';
-      return `
-        <div class="screen-enter sticky-cta-padding px-4 pt-6 text-center">
-          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-3 shadow-sm">
-            <i data-lucide="check-circle-2" class="w-9 h-9"></i>
-          </div>
-          <h2 class="font-display font-extrabold text-xl text-slate-900">Pembayaran Berhasil!</h2>
-          <p class="text-xs text-slate-500 mt-1 max-w-[280px] mx-auto">Kursi Anda telah terkunci dan E-Ticket siap digunakan.</p>
-
-          <div class="mt-5 bg-white rounded-3xl border border-slate-200 p-4 text-left shadow-xs">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-              <span class="text-xs text-slate-500">Kode Booking</span>
-              <button type="button" onclick="copyText('${bk.bookingRef}', 'Kode booking disalin!')" class="font-mono font-extrabold text-sm text-brand-700 flex items-center gap-1.5">
-                <span>${bk.bookingRef}</span>
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-            <div class="py-3 flex flex-col gap-2 text-xs">
-              <div class="flex justify-between">
-                <span class="text-slate-500">Rute</span>
-                <span class="font-bold text-slate-900">${bk.origin.name} → ${bk.destination.name}</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-slate-500">Operator</span>
-                <span class="font-semibold text-slate-900">${bk.operator}</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-slate-500">Gateway</span>
-                <span class="font-semibold text-emerald-700">${bk.paymentMethod}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // VIEW 10: E-TICKET
-    function renderEticketView() {
-      const bk = state.activeTicket;
-      if (!bk) return '';
-      return `
-        <div class="screen-enter bottom-nav-padding px-4 pt-4 pb-8 flex flex-col items-center">
-          <div class="w-full max-w-[360px] bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden relative">
-            <div class="ticket-cutout-left"></div>
-            <div class="ticket-cutout-right"></div>
-
-            <div class="bg-brand-700 text-white p-5 text-center relative">
-              <span class="text-[10px] font-bold uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full">ASRI Boarding Pass</span>
-              <h3 class="font-display font-extrabold text-lg mt-2">${bk.origin.name} → ${bk.destination.name}</h3>
-              <p class="text-xs text-brand-100 mt-0.5">${bk.operator} (${bk.code})</p>
-            </div>
-
-            <div class="p-5 flex flex-col gap-3 text-xs border-b border-dashed border-slate-200">
-              <div class="flex justify-between">
-                <span class="text-slate-400">Kode Booking</span>
-                <span class="font-mono font-bold text-brand-700">${bk.bookingRef}</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-slate-400">Nama Penumpang</span>
-                <span class="font-semibold text-slate-900">${bk.passengers[0]?.fullName || 'Raka Pratama'}</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-slate-400">Tanggal / Waktu</span>
-                <span class="font-semibold text-slate-900">${formatShortDate(bk.departDate)}, ${bk.dep}</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-slate-400">Kursi</span>
-                <span class="font-bold text-slate-900">${bk.seats.join(', ')} (${bk.seatClass})</span>
-              </div>
-            </div>
-
-            <div class="p-6 flex flex-col items-center justify-center bg-slate-50">
-              <div class="w-36 h-36 bg-white p-3 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-center">
-                <svg viewBox="0 0 100 100" class="w-full h-full text-slate-900">
-                  <rect width="100" height="100" fill="#fff"/>
-                  <path d="M10 10h20v20H10zM70 10h20v20H70zM10 70h20v20H10zM40 10h10v20H40zM10 40h20v10H10zM40 40h20v20H40zM70 40h20v10H70zM70 60h10v30H70zM40 70h20v10H40z" fill="currentColor"/>
-                </svg>
-              </div>
-              <p class="text-[10px] font-mono text-slate-400 mt-2">${bk.bookingRef}-SCANNABLE</p>
-            </div>
-          </div>
-
-          <div class="w-full max-w-[360px] flex gap-2 mt-4">
-            <button type="button" onclick="navigateTab('bookings')" class="touch-target flex-1 py-3 rounded-2xl bg-slate-200 text-slate-800 font-semibold text-xs">Kembali</button>
-            <button type="button" onclick="showToast('E-Ticket diunduh ke perangkat', 'success')" class="touch-target flex-1 py-3 rounded-2xl bg-brand-700 text-white font-semibold text-xs shadow-sm">Unduh PDF</button>
-          </div>
-        </div>
-      `;
-    }
-
-    // Bottom Sheets & Interactions
-    function openBottomSheet(title, htmlContent) {
-      document.getElementById('sheet-title').innerText = title;
-      document.getElementById('sheet-body').innerHTML = htmlContent;
-      const overlay = document.getElementById('bottom-sheet-overlay');
-      const backdrop = document.getElementById('bottom-sheet-backdrop');
-      const panel = document.getElementById('bottom-sheet-panel');
-
-      overlay.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        backdrop.classList.remove('opacity-0');
-        panel.classList.remove('translate-y-full');
-      });
-      lucide.createIcons();
-    }
-
-    function closeBottomSheet() {
-      const overlay = document.getElementById('bottom-sheet-overlay');
-      const backdrop = document.getElementById('bottom-sheet-backdrop');
-      const panel = document.getElementById('bottom-sheet-panel');
-
-      backdrop.classList.add('opacity-0');
-      panel.classList.add('translate-y-full');
-      setTimeout(() => {
-        overlay.classList.add('hidden');
-      }, 250);
-    }
-
-    function setSearchCategory(catId) {
-      state.search.category = catId;
-      renderApp();
-    }
-
-    function swapOriginDestination() {
-      const temp = state.search.origin;
-      state.search.origin = state.search.destination;
-      state.search.destination = temp;
-      renderApp();
-    }
-
-    function openDestinationSheet(type) {
-      const title = type === 'origin' ? 'Pilih Kota Keberangkatan' : 'Pilih Kota Tujuan';
-      const html = `
-        <div class="flex flex-col gap-2">
-          ${CITIES.map(c => `
-            <button type="button" onclick="selectCity('${type}', '${c.code}')" class="touch-target p-3 rounded-2xl bg-slate-50 hover:bg-brand-50 border border-slate-200 flex items-center justify-between text-left transition">
-              <div>
-                <p class="font-display font-bold text-sm text-slate-900">${c.name} (${c.code})</p>
-                <p class="text-[11px] text-slate-500">${c.terminal}</p>
-              </div>
-              <span class="text-xs font-semibold text-brand-700">${c.province}</span>
-            </button>
-          `).join('')}
-        </div>
-      `;
-      openBottomSheet(title, html);
-    }
-
-    function selectCity(type, code) {
-      const city = CITIES.find(c => c.code === code);
-      if (city) {
-        if (type === 'origin') state.search.origin = city;
-        else state.search.destination = city;
-      }
-      closeBottomSheet();
-      renderApp();
-    }
-
-    function openDateSheet() {
-      const html = `
-        <div class="flex flex-col gap-3">
-          <label class="block text-xs font-semibold text-slate-700">Pilih Tanggal Berangkat</label>
-          <input type="date" value="${state.search.departDate}" onchange="state.search.departDate=this.value" class="touch-target w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-900" />
-          <button type="button" onclick="closeBottomSheet(); renderApp();" class="touch-target w-full py-3.5 rounded-2xl bg-brand-700 text-white font-semibold text-xs mt-2">Simpan Tanggal</button>
-        </div>
-      `;
-      openBottomSheet('Pilih Tanggal', html);
-    }
-
-    function openPassengerSheet() {
-      const html = `
-        <div class="flex flex-col gap-4 text-xs">
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="font-display font-bold text-sm text-slate-900">Dewasa (12+ th)</p>
-              <p class="text-slate-500">Tarif normal</p>
-            </div>
-            <div class="flex items-center gap-3">
-              <button type="button" onclick="adjustPassenger('adult', -1)" class="w-9 h-9 rounded-xl bg-slate-100 font-bold text-slate-700 flex items-center justify-center">-</button>
-              <span class="font-bold text-sm w-4 text-center">${state.search.passengers.adult}</span>
-              <button type="button" onclick="adjustPassenger('adult', 1)" class="w-9 h-9 rounded-xl bg-brand-700 text-white font-bold flex items-center justify-center">+</button>
-            </div>
-          </div>
-          <button type="button" onclick="closeBottomSheet(); renderApp();" class="touch-target w-full py-3.5 rounded-2xl bg-brand-700 text-white font-semibold text-xs mt-2">Selesai</button>
-        </div>
-      `;
-      openBottomSheet('Jumlah Penumpang', html);
-    }
-
-    function adjustPassenger(type, delta) {
-      if (type === 'adult') {
-        state.search.passengers.adult = Math.max(1, state.search.passengers.adult + delta);
-      }
-      openPassengerSheet();
-    }
-
-    function executeSearch() {
-      navigateView('results');
-    }
-
-    function selectDestinationCard(code) {
-      const found = CITIES.find(c => c.code === code);
-      if (found) {
-        state.search.destination = found;
-        navigateView('results');
-      }
-    }
-
-    function selectTripResult(id) {
-      const list = SCHEDULE_TEMPLATES[state.search.category] || SCHEDULE_TEMPLATES.train;
-      const trip = list.find(t => t.id === id);
-      if (trip) {
-        state.selectedTrip = trip;
-        navigateView('detail');
-      }
-    }
-
-    function toggleSeatSelection(seatName) {
-      if (state.selectedSeats.includes(seatName)) {
-        if (state.selectedSeats.length > 1) {
-          state.selectedSeats = state.selectedSeats.filter(s => s !== seatName);
-        }
-      } else {
-        if (state.selectedSeats.length < getTotalPassengers()) {
-          state.selectedSeats.push(seatName);
-        } else {
-          state.selectedSeats = [seatName];
-        }
-      }
-      renderApp();
-    }
-
-    function proceedToPassenger() {
-      navigateView('passenger');
-    }
-
-    function submitPassengerForm() {
-      navigateView('summary');
-    }
-
-    function toggleSummaryDetails() {
-      state.summaryExpanded = !state.summaryExpanded;
-      renderApp();
-    }
-
-    function quickFillVoucher(code) {
-      const input = document.getElementById('voucher-input');
-      if (input) input.value = code;
-      computeVoucherDiscount(code, false);
-      renderApp();
-    }
-
-    function applyVoucherCode() {
-      const input = document.getElementById('voucher-input');
-      const code = (input ? input.value : state.bookingForm.voucherCode).trim().toUpperCase();
-      computeVoucherDiscount(code, false);
-      renderApp();
-    }
-
-    function computeVoucherDiscount(code, silent) {
-      const promo = PROMOS.find(p => p.code === code);
-      if (!promo || !state.selectedTrip) {
-        state.bookingForm.voucherCode = '';
-        state.bookingForm.discountAmount = 0;
-        if (!silent && code) showToast('Kode promo tidak valid. Coba ASRI25 / HEMAT50', 'error');
-        return;
-      }
-      const base = state.selectedTrip.price * getTotalPassengers();
-      const disc = promo.discountType === 'percent'
-        ? Math.min(promo.maxDiscount, Math.round(base * promo.value))
-        : promo.value;
-      state.bookingForm.voucherCode = code;
-      state.bookingForm.discountAmount = disc;
-      if (!silent) showToast(`Promo ${code} diterapkan! Hemat ${formatIDR(disc)}`, 'success');
-    }
-
-    async function processMockPayment() {
-      const trip = state.selectedTrip;
-      if (!trip || state.paymentRequestInFlight) return;
-
-      const grandTotal = calculateGrandTotal();
-      if (!Number.isSafeInteger(grandTotal) || grandTotal < 10000) {
-        showToast('Nominal pembayaran tidak valid.', 'error');
+    async function syncColly(bur, session) {
+      const { data, error } = await supabaseClient
+        .from("lakamistank")
+        .select("bur, colly")
+        .eq("bur", bur)
+        .maybeSingle();
+
+      if (session !== generation || bur !== currentBur) {
         return;
       }
 
-      state.paymentRequestInFlight = true;
-      state.pendingPaymentReferenceId ||= 'ASRI-' + crypto.randomUUID();
-      const bookingRef = state.pendingPaymentReferenceId;
-      const payButton = document.querySelector('#sticky-cta-bar button');
-      if (payButton) payButton.disabled = true;
+      if (error) {
+        showStatus(
+          "Gagal menyinkronkan data: " + error.message,
+          "error"
+        );
+        return;
+      }
 
-      showToast('Membuat invoice pembayaran via Poketo...', 'info');
+      if (!data) {
+        showStatus(
+          "BUR tidak ditemukan atau tidak dapat dibaca.",
+          "error"
+        );
+        return;
+      }
+
+      if (document.activeElement !== collyInput) {
+        collyInput.value = data.colly ?? "";
+      }
+    }
+
+    async function startRealtime(bur) {
+      await stopRealtime();
+
+      const session = generation;
+
+      realtimeStatus.textContent =
+        "Realtime: menghubungkan...";
+
+      realtimeChannel = supabaseClient
+        .channel(`lakamistank-${session}`)
+        .on(
+          "postgres_changes",
+          {
+            event: "UPDATE",
+            schema: "public",
+            table: "lakamistank",
+            filter: `bur=eq.${bur}`
+          },
+          (payload) => {
+            if (
+              session !== generation ||
+              currentBur !== bur
+            ) {
+              return;
+            }
+
+            if (payload.new.bur !== bur) {
+              return;
+            }
+
+            collyInput.value = payload.new.colly ?? "";
+
+            showStatus(
+              "COLLY diperbarui secara realtime.",
+              "success"
+            );
+          }
+        )
+        .subscribe((channelStatus) => {
+          if (session !== generation) {
+            return;
+          }
+
+          if (channelStatus === "SUBSCRIBED") {
+            realtimeStatus.textContent =
+              "Realtime: terhubung";
+
+            realtimeStatus.className = "success";
+
+            syncColly(bur, session);
+          }
+
+          if (
+            channelStatus === "CHANNEL_ERROR" ||
+            channelStatus === "TIMED_OUT" ||
+            channelStatus === "CLOSED"
+          ) {
+            realtimeStatus.textContent =
+              "Realtime: terputus";
+
+            realtimeStatus.className = "error";
+          }
+        });
+    }
+
+    // ========================================
+    // STEP 1 — SAVE BUR
+    // ========================================
+
+    burForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (busy) return;
+
+      const bur = burInput.value.trim();
+
+      if (!bur) {
+        showStatus("BUR wajib diisi.", "error");
+        return;
+      }
+
+      setBusy(true);
+      showStatus("Menyimpan BUR...");
 
       try {
-        const response = await fetch('https://gwifvnzbkqkdcithogwj.supabase.co/functions/v1/poketo-create-invoice', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            referenceId: bookingRef,
-            amount: grandTotal,
-            title: `ASRI TRAVEL - ${state.search.origin.name} ke ${state.search.destination.name}`,
-            customer: {
-              name: state.bookingForm.contactName,
-              email: state.bookingForm.contactEmail
-            }
-          })
+        await callFunction({
+          action: "save_bur",
+          bur: bur
         });
 
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          const message = result?.error || result?.message || `HTTP ${response.status}`;
-          throw new Error(message);
-        }
+        localStorage.setItem(BUR_STORAGE_KEY, bur);
 
-        const paymentUrl = result?.data?.paymentUrl;
-        if (typeof paymentUrl !== 'string' || !/^https:\/\//i.test(paymentUrl)) {
-          throw new Error('payment_url_missing');
-        }
+        currentBur = bur;
 
-        showToast('Invoice berhasil dibuat. Mengalihkan ke halaman pembayaran...', 'success');
-        window.location.assign(paymentUrl);
-      } catch (err) {
-        console.error('Poketo invoice error:', err);
-        showToast(`Pembayaran gagal dibuat: ${err.message || 'Silakan coba lagi.'}`, 'error');
+        showStep2(bur);
+
+        showStatus(
+          "BUR berhasil disimpan.",
+          "success"
+        );
+
+        await startRealtime(bur);
+
+      } catch (error) {
+        showStatus(error.message, "error");
+
       } finally {
-        state.paymentRequestInFlight = false;
-        if (payButton) payButton.disabled = false;
+        setBusy(false);
       }
-    }
+    });
 
-    function openActiveTicket() {
-      navigateView('eticket');
-    }
+    // ========================================
+    // STEP 2 — SAVE COLLY
+    // ========================================
 
-    function viewBookingTicket(index) {
-      state.activeTicket = state.bookings[index];
-      navigateView('eticket');
-    }
+    collyForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-    function copyText(text, msg) {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text);
+      if (busy || !currentBur) return;
+
+      const colly = collyInput.value.trim();
+
+      if (!colly) {
+        showStatus("COLLY wajib diisi.", "error");
+        return;
+      }
+
+      setBusy(true);
+      showStatus("Menyimpan COLLY...");
+
+      try {
+        await callFunction({
+          action: "save_colly",
+          bur: currentBur,
+          colly: colly
+        });
+
+        showStatus(
+          "COLLY berhasil disimpan.",
+          "success"
+        );
+
+      } catch (error) {
+        showStatus(error.message, "error");
+
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    // ========================================
+    // CHANGE BUR
+    // ========================================
+
+    changeBurButton.addEventListener("click", async () => {
+      if (busy) return;
+
+      setBusy(true);
+
+      try {
+        await stopRealtime();
+
+        localStorage.removeItem(BUR_STORAGE_KEY);
+
+        currentBur = null;
+
+        showStep1();
+
+        showStatus("Silakan masukkan BUR baru.");
+
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    // ========================================
+    // INITIALIZATION
+    // ========================================
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const savedBur =
+        localStorage.getItem(BUR_STORAGE_KEY);
+
+      if (savedBur) {
+        currentBur = savedBur;
+
+        showStep2(savedBur);
+
+        await startRealtime(savedBur);
+
       } else {
-        const t = document.createElement('textarea');
-        t.value = text;
-        document.body.appendChild(t);
-        t.select();
-        document.execCommand('copy');
-        t.remove();
+        showStep1();
       }
-      showToast(msg, 'success');
-    }
-
-    function openGuideModalDirect() {
-      state.guideStep = 0;
-      document.getElementById('guide-modal').classList.remove('hidden');
-      updateGuideModal();
-    }
-
-    // Window Onload Initialization
-    window.onload = function() {
-      updateGuideModal();
-      renderApp();
-    };
+    });
   </script>
 </body>
 </html>
