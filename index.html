@@ -19,63 +19,9 @@
 <div class="bottom-action" id="bottomAction" hidden><button class="back" id="backButton">← Kembali ke daftar</button></div>
 </div>
 <script>
-const jobsResponse = {
-  "success": true,
-  "data": [{
-    "id": "SG001",
-    "title": "Warehouse Operator",
-    "company": "JOU Warehousing and Logistics (Singapore) Pte. Ltd.",
-    "category": "Logistics & Warehousing",
-    "icon": "package",
-    "location_country": "Singapore",
-    "location_region": "West Region",
-    "location_area": "Tuas North",
-    "location_address": null,
-    "location_postal_code": null,
-    "location_latitude": 1.3275,
-    "location_longitude": 103.642,
-    "location_precision": "area",
-    "location_source": "https://www.onemap.gov.sg/",
-    "salary_min": 1800,
-    "salary_max": 2500,
-    "salary_currency": "SGD",
-    "salary_period": "monthly",
-    "salary_negotiable": null,
-    "employment_type": "Full-time",
-    "experience_level": "Entry Level",
-    "experience_required": "No minimum experience stated; entry-level suitability is inferred and should be confirmed with the employer.",
-    "education_required": "No formal education requirement stated; secondary education may be beneficial but is not employer-confirmed.",
-    "requirements_source": "inferred_from_job_title_and_role",
-    "requirements_confidence": "medium",
-    "description": "Supports warehouse operations by handling incoming goods, organizing stock, and preparing items for storage or dispatch.",
-    "full_description": "The Warehouse Operator supports the day-to-day movement and organization of goods within a warehouse. Typical work in this occupation can include receiving deliveries, checking and arranging stock, preparing items for dispatch, and keeping work areas orderly. Exact duties, equipment requirements, and shift arrangements should be confirmed with the employer.",
-    "responsibilities": [
-      "Typical duty: Receive, check, store, and organize incoming goods.",
-      "Typical duty: Pick, pack, label, and prepare orders for dispatch.",
-      "Typical duty: Update stock records and assist with inventory counts.",
-      "Typical duty: Keep storage areas clean and follow warehouse safety procedures."
-    ],
-    "qualifications": [
-      "Suggested qualification: Able to perform routine warehouse tasks safely.",
-      "Suggested qualification: Able to follow work instructions and handle goods carefully.",
-      "Suggested qualification: Previous warehouse experience may be beneficial; confirm whether it is required."
-    ],
-    "skills": [
-      "Relevant skill: Stock handling and inventory organization.",
-      "Relevant skill: Picking, packing, and order preparation.",
-      "Relevant skill: Attention to detail.",
-      "Relevant skill: Teamwork and communication.",
-      "Relevant skill: Workplace safety awareness."
-    ],
-    "work_permit": false,
-    "s_pass": false,
-    "employment_pass": false,
-    "visa_sponsorship": false,
-    "eligible_nationalities": ["Malaysia","China","Hong Kong (HKSAR passport)","Macau","South Korea","Taiwan"]
-  }]
-};
+const JOBS_API_URL = "https://mvwflakurihhakdrlteg.supabase.co/functions/v1/jobss";
+let jobs = [];
 const $ = id => document.getElementById(id);
-const jobs = jobsResponse.success && Array.isArray(jobsResponse.data) ? jobsResponse.data : [];
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 function salary(j){
   const a=j.salary_min,b=j.salary_max;
@@ -114,12 +60,41 @@ function back(){
   $("pageTitle").textContent="Jobs Singapore";$("pageSubtitle").textContent="Daftar lowongan pekerjaan";
   $("filters").hidden=false;$("jobListPage").hidden=false;$("jobDetailPage").hidden=true;$("bottomAction").hidden=true;$("mainContent").scrollTop=0;
 }
-[...new Set(jobs.map(j=>j.category).filter(Boolean))].sort().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("category").appendChild(o)});
+function renderCategories(){
+  const select=$("category");
+  select.replaceChildren(new Option("Semua kategori",""));
+  [...new Set(jobs.map(j=>j.category).filter(Boolean))].sort().forEach(category=>select.add(new Option(category,category)));
+}
+async function loadJobs(){
+  $("jobCount").textContent="Memuat pekerjaan...";
+  $("jobList").replaceChildren();
+  $("search").disabled=true;
+  $("category").disabled=true;
+  try {
+    const response=await fetch(JOBS_API_URL,{method:"GET",headers:{Accept:"application/json"}});
+    if(!response.ok) throw new Error("HTTP "+response.status);
+    const jobsResponse=await response.json();
+    if(jobsResponse.success!==true || !Array.isArray(jobsResponse.data)) throw new Error("Format respons tidak valid");
+    jobs=jobsResponse.data;
+    renderCategories();
+    render();
+  } catch(error){
+    jobs=[];
+    $("jobCount").textContent="Gagal memuat pekerjaan.";
+    const retry=document.createElement("button");
+    retry.textContent="Coba lagi";
+    retry.addEventListener("click",loadJobs);
+    $("jobList").replaceChildren(retry);
+  } finally {
+    $("search").disabled=false;
+    $("category").disabled=false;
+  }
+}
 $("search").addEventListener("input",render);
 $("category").addEventListener("change",render);
 $("jobList").addEventListener("click",e=>{const b=e.target.closest("[data-job-id]");if(b)detail(b.dataset.jobId)});
 $("backButton").addEventListener("click",back);
-render();
+loadJobs();
 </script>
 </body>
 </html>
