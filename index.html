@@ -1,121 +1,1219 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jobs Singapore</title>
-<style>
-*{box-sizing:border-box}html,body,#app{height:100%;margin:0}body{font-family:system-ui,sans-serif;background:#e2e8f0;color:#0f172a}#app{max-width:500px;margin:auto;display:flex;flex-direction:column;overflow:hidden;background:#f8fafc}header{background:#2563eb;color:white;padding:18px 16px}h1,h2,h3,p{margin:0}header p{font-size:13px;margin-top:4px}.filters{display:grid;gap:8px;padding:12px 16px;background:white}input,select,button{font:inherit}input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:white;color:#0f172a}main{flex:1;min-height:0;overflow-y:auto;padding:16px}.count,.muted{font-size:13px;color:#64748b}.count{margin-bottom:12px}.card{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin-bottom:12px}.head{display:flex;gap:12px;align-items:flex-start}.icon{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;background:#dbeafe;border-radius:12px;font-size:22px}h2{font-size:18px}.company{font-size:13px;color:#475569;margin-top:4px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.tag{font-size:12px;border-radius:20px;padding:5px 9px;background:#eff6ff;color:#1d4ed8}.location{font-size:14px;color:#475569;margin:8px 0}.salary{font-size:19px;font-weight:700;color:#15803d;margin:8px 0}.description,section p,li{font-size:14px;line-height:1.6;color:#334155}.description{margin-bottom:12px}button{border:0;border-radius:10px;padding:11px 16px;background:#2563eb;color:white;cursor:pointer;font-weight:600;width:100%}.detail-section{margin-top:20px}.detail-section h3{font-size:16px;margin-bottom:8px}ul{padding-left:20px;margin:0}.notice{background:#fef3c7;color:#92400e;padding:12px;border-radius:10px;font-size:13px;margin-top:16px}.bottom-action{padding:12px 16px;border-top:1px solid #e2e8f0;background:white}.back{background:#e2e8f0;color:#0f172a}[hidden]{display:none!important}.empty{text-align:center;padding:32px;color:#64748b}
-#jobList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}#jobList .card{margin:0;min-width:0;overflow-wrap:anywhere;padding:12px;display:flex;flex-direction:column;gap:8px;border-radius:14px;box-shadow:0 1px 3px #0f172a0d}
-#jobList .head{flex-direction:column;gap:8px}
-#jobList .icon{width:40px;height:40px;font-size:20px}
-#jobList h2{font-size:15px;line-height:1.3}
-#jobList .company{font-size:12px;line-height:1.35}
-#jobList h2,#jobList .company,#jobList .description{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:2}
-#jobList .description{-webkit-line-clamp:3;font-size:13px;line-height:1.4;margin:0;color:#475569}
-#jobList .tags{margin:0;gap:4px}
-#jobList .tag{font-size:11px;padding:4px 7px;line-height:1.3}
-#jobList .location{font-size:12px;line-height:1.4;margin:0;color:#475569}
-#jobList .salary{font-size:15px;line-height:1.35;margin:0;color:#15803d}
-#jobList button{min-height:44px;padding:8px;font-size:13px;border-radius:10px;margin-top:auto}
-#jobList .empty{grid-column:1/-1}
-#jobList{align-items:stretch;gap:10px}
-@media(max-width:360px){main{padding:10px}#jobList{gap:8px}#jobList .card{padding:9px}}
-.page-header{display:flex;align-items:center;gap:12px;flex-shrink:0}
-#headerBack{width:44px;min-width:44px;height:44px;padding:0;background:#ffffff26;color:white;font-size:22px}
-#loginButton{min-height:44px}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
-#headerBack:focus-visible{outline-color:white}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>SG Jobs — Mobile Job Finder</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Leaflet.js CSS & JS (Gratis, Tanpa API Key) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <style>
+    /* Mobile-only ergonomics & smooth scrolling */
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      touch-action: pan-x pan-y;
+    }
+
+    button, a, input, [role="button"] {
+      touch-action: manipulation;
+    }
+
+    /* Hide scrollbars cleanly */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Slide transitions for detail drawer */
+    #detail-jobsPages {
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    #detail-jobsPages.is-open {
+      transform: translateX(0);
+    }
+
+    /* Bottom sheet animation */
+    #apply-sheet-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    #apply-sheet-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #apply-sheet {
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #apply-sheet-backdrop.is-open #apply-sheet {
+      transform: translateY(0);
+    }
+
+    /* Subtle skeleton shimmer */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+
+    /* Toast animation */
+    #toast {
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #toast.is-open {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+  </style>
 </head>
-<body>
-<div id="app">
-<header class="page-header"><button type="button" id="headerBack" aria-label="Kembali ke daftar" hidden>←</button><div><h1 id="pageTitle">Jobs Singapore</h1><p id="pageSubtitle">Daftar lowongan pekerjaan</p></div></header>
-<div class="filters" id="filters">
-<input id="search" type="search" placeholder="Cari pekerjaan atau perusahaan..." aria-label="Cari pekerjaan">
-<select id="category" aria-label="Kategori pekerjaan"><option value="">Semua kategori</option></select>
-</div>
-<main id="mainContent"><section id="jobListPage"><p class="count" id="jobCount"></p><div id="jobList"></div></section><section id="jobDetailPage" hidden></section></main>
-<div class="bottom-action" id="bottomAction" hidden><button type="button" id="loginButton">Lanjut ke Login →</button></div>
-</div>
-<script>
-const JOBS_API_URL = "https://mvwflakurihhakdrlteg.supabase.co/functions/v1/jobss";
-let jobs = [];
-const $ = id => document.getElementById(id);
-const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-function salary(j){
-  const a=j.salary_min,b=j.salary_max;
-  if(a==null && b==null)return "Gaji tidak dicantumkan";
-  const n=v=>Number(v).toLocaleString("en-SG");
-  const amount=a!=null && b!=null ? (a===b?n(a):n(a)+" – "+n(b)) : a!=null ? "From "+n(a) : "Up to "+n(b);
-  const period={monthly:"month",yearly:"year",weekly:"week",daily:"day",hourly:"hour"}[j.salary_period];
-  return (j.salary_currency||"")+" "+amount+(period?" / "+period:"");
-}
-const locationText=j=>[j.location_area,j.location_region,j.location_country].filter(Boolean).join(", ");
-const icon=j=>({package:"📦",truck:"🚚",warehouse:"🏭",laptop:"💻",wrench:"🔧"}[j.icon]||"💼");
-const tags=j=>[j.category,j.employment_type,j.experience_level].filter(Boolean).map(v=>'<span class="tag">'+esc(v)+'</span>').join("");
-function head(j){return '<div class="head"><div class="icon">'+icon(j)+'</div><div><h2>'+esc(j.title)+'</h2><p class="company">'+esc(j.company)+'</p></div></div><div class="tags">'+tags(j)+'</div><p class="location">📍 '+esc(locationText(j))+'</p><p class="salary">'+esc(salary(j))+'</p>'}
-function render(){
-  const q=$("search").value.trim().toLowerCase(), cat=$("category").value;
-  const filtered=jobs.filter(j=>[j.id,j.title,j.company,j.category,j.location_area,j.location_region,j.location_country].filter(Boolean).join(" ").toLowerCase().includes(q)&&(!cat||j.category===cat));
-  $("jobCount").textContent=filtered.length+" pekerjaan ditemukan";
-  $("jobList").innerHTML=filtered.length?filtered.map(j=>'<article class="card">'+head(j)+'<button data-job-id="'+esc(j.id)+'">Lihat Detail</button></article>').join(""):'<div class="empty">Tidak ada pekerjaan yang ditemukan.</div>';
-}
-function textSection(title,v){return v?'<section class="detail-section"><h3>'+esc(title)+'</h3><p>'+esc(v)+'</p></section>':""}
-function listSection(title,items){return Array.isArray(items)&&items.length?'<section class="detail-section"><h3>'+esc(title)+'</h3><ul>'+items.map(v=>'<li>'+esc(v)+'</li>').join("")+'</ul></section>':""}
-function bool(v){return v===true?"Ya":v===false?"Tidak":"Tidak diketahui"}
-function detail(id){
-  const j=jobs.find(x=>x.id===id);if(!j)return;
-  $("jobDetailPage").innerHTML='<article class="card">'+head(j)+'<p class="muted">'+esc(j.id)+'</p>'+
-  textSection("Deskripsi Pekerjaan",j.full_description||j.description)+
-  listSection("Tanggung Jawab",j.responsibilities)+listSection("Kualifikasi",j.qualifications)+listSection("Keterampilan",j.skills)+
-  textSection("Persyaratan Pengalaman",j.experience_required)+textSection("Persyaratan Pendidikan",j.education_required)+
-  listSection("Izin Kerja dan Visa",["Work Permit: "+bool(j.work_permit),"S Pass: "+bool(j.s_pass),"Employment Pass: "+bool(j.employment_pass),"Visa Sponsorship: "+bool(j.visa_sponsorship)])+
-  listSection("Kewarganegaraan",j.eligible_nationalities)+textSection("Alamat",j.location_address||"Alamat lengkap belum tersedia.")+
-  '<div class="notice">Sebagian persyaratan merupakan perkiraan. Konfirmasikan gaji, kualifikasi, lokasi, dan kelayakan izin kerja kepada pemberi kerja.</div></article>';
-  $("pageTitle").textContent="Detail Pekerjaan";$("pageSubtitle").textContent=j.id;
-  $("filters").hidden=true;$("jobListPage").hidden=true;$("jobDetailPage").hidden=false;$("headerBack").hidden=false;$("bottomAction").hidden=false;$("mainContent").scrollTop=0;
-}
-function back(){
-  $("pageTitle").textContent="Jobs Singapore";$("pageSubtitle").textContent="Daftar lowongan pekerjaan";
-  $("filters").hidden=false;$("jobListPage").hidden=false;$("jobDetailPage").hidden=true;$("headerBack").hidden=true;$("bottomAction").hidden=true;$("mainContent").scrollTop=0;
-}
-function renderCategories(){
-  const select=$("category");
-  select.replaceChildren(new Option("Semua kategori",""));
-  [...new Set(jobs.map(j=>j.category).filter(Boolean))].sort().forEach(category=>select.add(new Option(category,category)));
-}
-async function loadJobs(){
-  $("jobCount").textContent="Memuat pekerjaan...";
-  $("jobList").replaceChildren();
-  $("search").disabled=true;
-  $("category").disabled=true;
-  try {
-    const response=await fetch(JOBS_API_URL,{method:"GET",headers:{Accept:"application/json"}});
-    if(!response.ok) throw new Error("HTTP "+response.status);
-    const jobsResponse=await response.json();
-    if(jobsResponse.success!==true || !Array.isArray(jobsResponse.data)) throw new Error("Format respons tidak valid");
-    jobs=jobsResponse.data;
-    renderCategories();
-    render();
-  } catch(error){
-    jobs=[];
-    $("jobCount").textContent="Gagal memuat pekerjaan.";
-    const retry=document.createElement("button");
-    retry.textContent="Coba lagi";
-    retry.addEventListener("click",loadJobs);
-    $("jobList").replaceChildren(retry);
-  } finally {
-    $("search").disabled=false;
-    $("category").disabled=false;
-  }
-}
-$("search").addEventListener("input",render);
-$("category").addEventListener("change",render);
-$("jobList").addEventListener("click",e=>{const b=e.target.closest("[data-job-id]");if(b)detail(b.dataset.jobId)});
-$("headerBack").addEventListener("click",back);
-$("loginButton").addEventListener("click",()=>{window.location.href="login.html"});
-loadJobs();
-</script>
+<body class="bg-slate-100 flex justify-center items-center min-h-[100dvh]">
+
+  <!-- ==================== MOBILE-ONLY APP CONTAINER ==================== -->
+  <div id="app-shell" class="relative w-full max-w-[480px] h-[100dvh] bg-slate-50 flex flex-col overflow-hidden shadow-2xl shadow-slate-300/60 border-x border-slate-200/70">
+
+    <!-- ==================== PAGE 1: LIST-JOBSPAGES ==================== -->
+    <section id="list-jobsPages" class="flex flex-col w-full h-full overflow-hidden">
+
+      <!-- Sticky Header -->
+      <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200/80 pt-4 pb-3 shrink-0">
+        <!-- Brand Row -->
+        <div class="px-4 flex items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm shadow-blue-600/30 shrink-0">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <h1 class="text-[17px] font-extrabold text-slate-900 leading-tight tracking-tight truncate">SG Jobs</h1>
+              <p id="job-count-subtitle" class="text-[11.5px] font-medium text-slate-500 leading-tight mt-0.5 truncate">Memuat lowongan...</p>
+            </div>
+          </div>
+          <button
+            id="btn-refresh"
+            type="button"
+            aria-label="Muat ulang lowongan"
+            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200/80 active:scale-95 text-slate-600 flex items-center justify-center transition shrink-0"
+          >
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Real-time Search Bar -->
+        <div class="px-4 mb-3">
+          <div class="relative flex items-center">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none"></i>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Cari posisi, perusahaan, lokasi..."
+              autocomplete="off"
+              class="w-full h-10 pl-10 pr-9 rounded-xl bg-slate-100/90 border border-slate-200/80 text-[13px] font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition"
+            />
+            <button
+              id="btn-clear-search"
+              type="button"
+              aria-label="Hapus pencarian"
+              class="hidden absolute right-2.5 w-6 h-6 rounded-full bg-slate-200 text-slate-600 items-center justify-center active:scale-90 transition"
+            >
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Scroll Filter Chips -->
+        <div id="filter-chips" class="flex items-center gap-2 px-4 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- Chips injected dynamically via JS -->
+        </div>
+      </header>
+
+      <!-- Scrollable Main Content -->
+      <main id="list-scroll-area" class="flex-1 overflow-y-auto overscroll-contain">
+        <!-- Skeleton Loader State -->
+        <div id="state-loading" class="grid grid-cols-2 gap-3 p-4">
+          <!-- 6 skeleton cards injected via JS -->
+        </div>
+
+        <!-- Error State -->
+        <div id="state-error" class="hidden flex-col items-center justify-center text-center px-6 py-16">
+          <div class="w-14 h-14 rounded-2xl bg-rose-50 border border-rose-100 text-rose-500 flex items-center justify-center mb-4">
+            <i data-lucide="wifi-off" class="w-7 h-7"></i>
+          </div>
+          <h2 class="text-[15px] font-bold text-slate-900 mb-1">Gagal Memuat Lowongan</h2>
+          <p id="error-message" class="text-[12.5px] text-slate-500 leading-relaxed mb-5 max-w-[260px]">
+            Terjadi kendala saat menghubungkan ke server. Silakan periksa koneksi Anda.
+          </p>
+          <button
+            id="btn-retry"
+            type="button"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-[13px] font-semibold shadow-sm transition"
+          >
+            <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+            <span>Coba Lagi</span>
+          </button>
+        </div>
+
+        <!-- Empty State -->
+        <div id="state-empty" class="hidden flex-col items-center justify-center text-center px-6 py-16">
+          <div class="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 text-slate-400 flex items-center justify-center mb-4">
+            <i data-lucide="search-x" class="w-7 h-7"></i>
+          </div>
+          <h2 class="text-[15px] font-bold text-slate-900 mb-1">Tidak Ada Lowongan Cocok</h2>
+          <p class="text-[12.5px] text-slate-500 leading-relaxed mb-5 max-w-[260px]">
+            Coba ubah kata kunci pencarian atau pilih filter kategori lainnya.
+          </p>
+          <button
+            id="btn-reset-filter"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-[12.5px] font-semibold shadow-sm active:scale-95 transition"
+          >
+            <i data-lucide="filter-x" class="w-3.5 h-3.5"></i>
+            <span>Reset Filter</span>
+          </button>
+        </div>
+
+        <!-- 2-Column Job Grid -->
+        <div id="jobs-grid" class="hidden grid grid-cols-2 gap-3 p-4 pb-8">
+          <!-- Job cards rendered via JS -->
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== PAGE 2: DETAIL-JOBSPAGES (SLIDE-IN DRAWER) ==================== -->
+    <section
+      id="detail-jobsPages"
+      aria-hidden="true"
+      class="absolute inset-0 z-30 w-full h-full bg-slate-50 flex flex-col overflow-hidden"
+    >
+      <!-- Sticky Top Bar -->
+      <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3 h-14 flex items-center justify-between gap-2 shrink-0">
+        <button
+          id="btn-back"
+          type="button"
+          aria-label="Kembali ke daftar lowongan"
+          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200/80 active:scale-95 text-slate-700 flex items-center justify-center transition shrink-0"
+        >
+          <i data-lucide="arrow-left" class="w-4.5 h-4.5"></i>
+        </button>
+
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">ID</span>
+          <span id="detail-job-id" class="px-2 py-0.5 rounded-lg bg-slate-100 border border-slate-200/80 text-[12px] font-bold text-slate-700 truncate">-</span>
+        </div>
+
+        <button
+          id="btn-share"
+          type="button"
+          aria-label="Bagikan lowongan"
+          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200/80 active:scale-95 text-slate-700 flex items-center justify-center transition shrink-0"
+        >
+          <i data-lucide="share-2" class="w-4 h-4"></i>
+        </button>
+      </header>
+
+      <!-- Scrollable Detail Body -->
+      <main id="detail-scroll-area" class="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3.5 pb-6">
+        <!-- Populated dynamically via JS -->
+      </main>
+
+      <!-- Conditional Sticky Bottom Action Bar (Only on detail-jobsPages) -->
+      <footer class="sticky bottom-0 z-20 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-4 py-3 flex items-center gap-2.5 shrink-0">
+        <button
+          id="btn-view-map"
+          type="button"
+          class="flex-none inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-xl bg-slate-100 hover:bg-slate-200/80 active:scale-95 text-slate-700 border border-slate-200/80 text-[13px] font-semibold transition"
+        >
+          <i data-lucide="map-pin" class="w-4 h-4 text-slate-600"></i>
+          <span>Lihat Peta</span>
+        </button>
+        <button
+          id="btn-apply-now"
+          type="button"
+          class="flex-1 inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-[13.5px] font-bold shadow-sm shadow-blue-600/25 transition"
+        >
+          <span>Lamar Sekarang</span>
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== APPLY CONFIRMATION BOTTOM SHEET ==================== -->
+    <div id="apply-sheet-backdrop" class="absolute inset-0 z-40 bg-slate-900/45 backdrop-blur-[2px] flex items-end">
+      <div id="apply-sheet" class="w-full bg-white rounded-t-3xl p-5 shadow-2xl border-t border-slate-200/80">
+        <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4"></div>
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-[15px] font-extrabold text-slate-900 leading-snug">Konfirmasi Lamaran</h3>
+            <p id="sheet-job-summary" class="text-[12.5px] text-slate-500 leading-relaxed mt-0.5"></p>
+          </div>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 mb-4 text-[12px] text-slate-600 leading-relaxed">
+          Pastikan CV dan dokumen izin kerja Anda sudah diperbarui sebelum mengirim lamaran.
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button
+            id="btn-sheet-cancel"
+            type="button"
+            class="flex-1 h-11 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-[13px] font-semibold active:scale-95 transition"
+          >
+            Batal
+          </button>
+          <button
+            id="btn-sheet-confirm"
+            type="button"
+            class="flex-1 h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[13px] font-bold shadow-sm active:scale-95 transition"
+          >
+            Kirim Lamaran
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="absolute bottom-20 left-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900/95 text-white text-[12.5px] font-medium shadow-lg whitespace-nowrap max-w-[90%] truncate"
+    ></div>
+
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const API_URL = 'https://mvwflakurihhakdrlteg.supabase.co/functions/v1/jobss';
+
+      // Global App State
+      const state = {
+        jobs: [],
+        filteredJobs: [],
+        activeFilter: 'Semua',
+        searchQuery: '',
+        selectedJob: null,
+        isLoading: false,
+      };
+
+      // Active Leaflet map instance for cleanup
+      let detailMapInstance = null;
+
+      function destroyDetailMap() {
+        if (detailMapInstance) {
+          detailMapInstance.remove();
+          detailMapInstance = null;
+        }
+      }
+
+      // DOM References
+      const els = {
+        jobCountSubtitle: document.getElementById('job-count-subtitle'),
+        searchInput: document.getElementById('search-input'),
+        btnClearSearch: document.getElementById('btn-clear-search'),
+        btnRefresh: document.getElementById('btn-refresh'),
+        btnRetry: document.getElementById('btn-retry'),
+        btnResetFilter: document.getElementById('btn-reset-filter'),
+        filterChips: document.getElementById('filter-chips'),
+        stateLoading: document.getElementById('state-loading'),
+        stateError: document.getElementById('state-error'),
+        errorMessage: document.getElementById('error-message'),
+        stateEmpty: document.getElementById('state-empty'),
+        jobsGrid: document.getElementById('jobs-grid'),
+        detailPage: document.getElementById('detail-jobsPages'),
+        detailJobId: document.getElementById('detail-job-id'),
+        detailScrollArea: document.getElementById('detail-scroll-area'),
+        btnBack: document.getElementById('btn-back'),
+        btnShare: document.getElementById('btn-share'),
+        btnViewMap: document.getElementById('btn-view-map'),
+        btnApplyNow: document.getElementById('btn-apply-now'),
+        applySheetBackdrop: document.getElementById('apply-sheet-backdrop'),
+        sheetJobSummary: document.getElementById('sheet-job-summary'),
+        btnSheetCancel: document.getElementById('btn-sheet-cancel'),
+        btnSheetConfirm: document.getElementById('btn-sheet-confirm'),
+        toast: document.getElementById('toast'),
+      };
+
+      // Prevent pinch-zoom & double-tap zoom on mobile browsers
+      document.addEventListener('gesturestart', (e) => e.preventDefault());
+      document.addEventListener('gesturechange', (e) => e.preventDefault());
+      document.addEventListener('gestureend', (e) => e.preventDefault());
+
+      document.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      let lastTouchEnd = 0;
+      document.addEventListener('touchend', (e) => {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 300) {
+          e.preventDefault();
+        }
+        lastTouchEnd = now;
+      }, { passive: false });
+
+      document.addEventListener('dblclick', (e) => {
+        e.preventDefault();
+      }, { passive: false });
+
+      // Prevent desktop Ctrl/Cmd + scroll zoom
+      document.addEventListener('wheel', (e) => {
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // Prevent keyboard zoom shortcuts (Ctrl/Cmd + '+', '-', '=')
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) {
+          e.preventDefault();
+        }
+      });
+
+      // ==================== HELPERS ====================
+
+      function safeStr(val, fallback = '') {
+        if (val === null || val === undefined) return fallback;
+        const s = String(val).trim();
+        return s.length ? s : fallback;
+      }
+
+      function escapeHtml(str) {
+        return safeStr(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function cleanListPrefix(text) {
+        return safeStr(text)
+          .replace(/^(Typical duty|Suggested qualification|Relevant skill|Duty|Qualification|Skill)\s*:\s*/i, '')
+          .trim();
+      }
+
+      function formatNumber(num) {
+        const n = Number(num);
+        if (!Number.isFinite(n)) return '';
+        return n.toLocaleString('en-US');
+      }
+
+      function formatPeriod(period) {
+        const p = safeStr(period).toLowerCase();
+        if (!p) return 'bln';
+        if (p.includes('month') || p === 'bln') return 'bln';
+        if (p.includes('hour') || p === 'jam') return 'jam';
+        if (p.includes('year') || p === 'thn') return 'thn';
+        if (p.includes('day') || p === 'hari') return 'hari';
+        if (p.includes('week') || p === 'mgg') return 'mgg';
+        return p;
+      }
+
+      function formatSalary(job) {
+        const cur = safeStr(job.salary_currency, 'SGD');
+        const min = Number(job.salary_min);
+        const max = Number(job.salary_max);
+        const period = formatPeriod(job.salary_period);
+
+        const hasMin = Number.isFinite(min) && min > 0;
+        const hasMax = Number.isFinite(max) && max > 0;
+
+        if (hasMin && hasMax && min !== max) {
+          return `${cur} ${formatNumber(min)} - ${formatNumber(max)}/${period}`;
+        }
+        if (hasMin) {
+          return `${cur} ${formatNumber(min)}/${period}`;
+        }
+        if (hasMax) {
+          return `${cur} ${formatNumber(max)}/${period}`;
+        }
+        return job.salary_negotiable ? 'Gaji Negosiasi' : 'Kompetitif';
+      }
+
+      function sanitizeIconName(name) {
+        const raw = safeStr(name, 'briefcase').toLowerCase();
+        // Convert underscores/spaces to kebab-case for Lucide
+        const normalized = raw.replace(/[_\s]+/g, '-').replace(/[^a-z0-9-]/g, '');
+        if (!normalized) return 'briefcase';
+        // Check against Lucide icon registry if available
+        if (window.lucide && window.lucide.icons) {
+          const pascal = normalized
+            .split('-')
+            .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+            .join('');
+          if (window.lucide.icons[pascal] || window.lucide.icons[normalized]) {
+            return normalized;
+          }
+        }
+        return 'briefcase';
+      }
+
+      function getCategoryColor(category) {
+        const key = safeStr(category).toLowerCase();
+        if (key.includes('tech') || key.includes('it') || key.includes('software')) {
+          return 'bg-indigo-50 text-indigo-600 border-indigo-100';
+        }
+        if (key.includes('food') || key.includes('f&b') || key.includes('hospitality') || key.includes('kitchen')) {
+          return 'bg-amber-50 text-amber-600 border-amber-100';
+        }
+        if (key.includes('health') || key.includes('medical') || key.includes('care')) {
+          return 'bg-emerald-50 text-emerald-600 border-emerald-100';
+        }
+        if (key.includes('logistic') || key.includes('warehouse') || key.includes('driver')) {
+          return 'bg-sky-50 text-sky-600 border-sky-100';
+        }
+        if (key.includes('construct') || key.includes('engineer')) {
+          return 'bg-orange-50 text-orange-600 border-orange-100';
+        }
+        if (key.includes('retail') || key.includes('sales') || key.includes('admin')) {
+          return 'bg-violet-50 text-violet-600 border-violet-100';
+        }
+        return 'bg-blue-50 text-blue-600 border-blue-100';
+      }
+
+      function getQuickTag(job) {
+        if (job.s_pass) return { label: 'S Pass', cls: 'bg-blue-50 text-blue-700 border-blue-100' };
+        if (job.work_permit) return { label: 'Work Permit', cls: 'bg-emerald-50 text-emerald-700 border-emerald-100' };
+        if (job.employment_pass) return { label: 'E Pass', cls: 'bg-purple-50 text-purple-700 border-purple-100' };
+        if (job.visa_sponsorship) return { label: 'Visa Spons.', cls: 'bg-amber-50 text-amber-700 border-amber-100' };
+        if (Array.isArray(job.eligible_nationalities) && job.eligible_nationalities.length > 0) {
+          return { label: 'All Nat.', cls: 'bg-slate-100 text-slate-600 border-slate-200' };
+        }
+        return null;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('is-open');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove('is-open');
+        }, 2400);
+      }
+
+      function renderIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function copyTextFallback(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          // silent fallback
+        }
+        document.body.removeChild(ta);
+      }
+
+      // ==================== RENDER SKELETON ====================
+      function renderSkeletons() {
+        const items = Array.from({ length: 6 }).map(() => `
+          <div class="rounded-2xl bg-white border border-slate-200/80 p-3 shadow-sm flex flex-col gap-2.5">
+            <div class="flex items-start justify-between">
+              <div class="w-9 h-9 rounded-xl skeleton"></div>
+              <div class="w-14 h-5 rounded-md skeleton"></div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="h-3.5 w-full rounded skeleton"></div>
+              <div class="h-3.5 w-3/4 rounded skeleton"></div>
+              <div class="h-3 w-1/2 rounded skeleton mt-1"></div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 space-y-1.5">
+              <div class="h-3 w-2/3 rounded skeleton"></div>
+              <div class="h-3.5 w-4/5 rounded skeleton"></div>
+            </div>
+          </div>
+        `).join('');
+        els.stateLoading.innerHTML = items;
+      }
+
+      // ==================== UI STATE SWITCHER ====================
+      function setViewState(mode) {
+        els.stateLoading.classList.toggle('hidden', mode !== 'loading');
+        els.stateError.classList.toggle('hidden', mode !== 'error');
+        els.stateError.classList.toggle('flex', mode === 'error');
+        els.stateEmpty.classList.toggle('hidden', mode !== 'empty');
+        els.stateEmpty.classList.toggle('flex', mode === 'empty');
+        els.jobsGrid.classList.toggle('hidden', mode !== 'list');
+      }
+
+      // ==================== FILTER CHIPS ====================
+      function buildFilterChips() {
+        const visaFilters = ['Semua', 'S Pass', 'Work Permit', 'Employment Pass', 'Visa Sponsorship'];
+        const categories = Array.from(
+          new Set(
+            state.jobs
+              .map((j) => safeStr(j.category))
+              .filter(Boolean)
+          )
+        ).sort();
+
+        const allChips = [...visaFilters, ...categories];
+
+        els.filterChips.innerHTML = allChips.map((chip) => {
+          const isActive = state.activeFilter === chip;
+          const classes = isActive
+            ? 'bg-blue-600 text-white border-blue-600 shadow-sm shadow-blue-600/20'
+            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+          return `
+            <button
+              type="button"
+              data-filter="${escapeHtml(chip)}"
+              class="filter-chip shrink-0 px-3 py-1.5 rounded-full border text-[12px] font-semibold transition active:scale-95 ${classes}"
+            >
+              ${escapeHtml(chip)}
+            </button>
+          `;
+        }).join('');
+
+        els.filterChips.querySelectorAll('.filter-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeFilter = btn.dataset.filter;
+            buildFilterChips();
+            applyFilters();
+          });
+        });
+      }
+
+      // ==================== FILTER & SEARCH LOGIC ====================
+      function applyFilters() {
+        const q = state.searchQuery.trim().toLowerCase();
+        const f = state.activeFilter;
+
+        state.filteredJobs = state.jobs.filter((job) => {
+          // Chip Filter
+          let matchChip = true;
+          if (f === 'S Pass') matchChip = Boolean(job.s_pass);
+          else if (f === 'Work Permit') matchChip = Boolean(job.work_permit);
+          else if (f === 'Employment Pass') matchChip = Boolean(job.employment_pass);
+          else if (f === 'Visa Sponsorship') matchChip = Boolean(job.visa_sponsorship);
+          else if (f !== 'Semua') matchChip = safeStr(job.category) === f;
+
+          if (!matchChip) return false;
+
+          // Search Query Filter
+          if (!q) return true;
+          const haystack = [
+            job.title,
+            job.company,
+            job.location_area,
+            job.location_region,
+            job.category,
+          ].map((v) => safeStr(v).toLowerCase()).join(' ');
+          return haystack.includes(q);
+        });
+
+        updateCountSubtitle();
+
+        if (state.filteredJobs.length === 0) {
+          setViewState('empty');
+          renderIcons();
+        } else {
+          renderJobCards(state.filteredJobs);
+          setViewState('list');
+          renderIcons();
+        }
+      }
+
+      function updateCountSubtitle() {
+        const total = state.jobs.length;
+        const shown = state.filteredJobs.length;
+        if (state.isLoading) {
+          els.jobCountSubtitle.textContent = 'Memuat lowongan...';
+        } else if (total === 0) {
+          els.jobCountSubtitle.textContent = '0 lowongan tersedia';
+        } else if (shown === total) {
+          els.jobCountSubtitle.textContent = `${total} lowongan tersedia`;
+        } else {
+          els.jobCountSubtitle.textContent = `${shown} dari ${total} lowongan`;
+        }
+      }
+
+      // ==================== RENDER 2-COLUMN JOB CARDS ====================
+      function renderJobCards(jobs) {
+        els.jobsGrid.innerHTML = jobs.map((job) => {
+          const iconName = sanitizeIconName(job.icon);
+          const colorCls = getCategoryColor(job.category);
+          const badgeText = safeStr(job.employment_type) || safeStr(job.experience_level) || 'Full-time';
+          const shortLoc = safeStr(job.location_area) || safeStr(job.location_region) || safeStr(job.location_country, 'Singapore');
+          const salaryText = formatSalary(job);
+          const quickTag = getQuickTag(job);
+
+          return `
+            <article
+              role="button"
+              tabindex="0"
+              data-job-id="${escapeHtml(job.id)}"
+              class="job-card group bg-white rounded-2xl border border-slate-200/80 p-3 shadow-sm hover:border-blue-300 hover:shadow-md active:scale-[0.98] transition flex flex-col justify-between cursor-pointer text-left"
+            >
+              <div>
+                <!-- Icon & Badge Row -->
+                <div class="flex items-start justify-between gap-1.5 mb-2.5">
+                  <div class="w-9 h-9 rounded-xl border ${colorCls} flex items-center justify-center shrink-0">
+                    <i data-lucide="${escapeHtml(iconName)}" class="w-4.5 h-4.5"></i>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-semibold leading-tight max-w-[82px] truncate">
+                    ${escapeHtml(badgeText)}
+                  </span>
+                </div>
+
+                <!-- Title & Company -->
+                <h2 class="text-[13px] font-bold text-slate-900 leading-snug line-clamp-2 min-h-[36px] group-hover:text-blue-700 transition">
+                  ${escapeHtml(safeStr(job.title, 'Lowongan Kerja'))}
+                </h2>
+                <p class="text-[11.5px] font-medium text-slate-500 truncate mt-1">
+                  ${escapeHtml(safeStr(job.company, '-'))}
+                </p>
+              </div>
+
+              <!-- Meta Footer -->
+              <div class="mt-3 pt-2.5 border-t border-slate-100 space-y-1.5">
+                <div class="flex items-center gap-1 text-[11px] text-slate-500 min-w-0">
+                  <i data-lucide="map-pin" class="w-3 h-3 text-slate-400 shrink-0"></i>
+                  <span class="truncate">${escapeHtml(shortLoc)}</span>
+                </div>
+
+                <div class="text-[11.5px] font-extrabold text-blue-600 leading-tight truncate">
+                  ${escapeHtml(salaryText)}
+                </div>
+
+                ${quickTag ? `
+                  <div class="pt-0.5">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-semibold ${quickTag.cls}">
+                      ${escapeHtml(quickTag.label)}
+                    </span>
+                  </div>
+                ` : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Bind card clicks
+        els.jobsGrid.querySelectorAll('.job-card').forEach((card) => {
+          const openHandler = () => {
+            const id = card.dataset.jobId;
+            const job = state.jobs.find((j) => String(j.id) === String(id));
+            if (job) openDetail(job);
+          };
+          card.addEventListener('click', openHandler);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openHandler();
+            }
+          });
+        });
+      }
+
+      // ==================== RENDER DETAIL PAGE ====================
+      function renderVisaPill(label, isActive) {
+        if (isActive) {
+          return `
+            <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 text-emerald-800">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+              <span class="text-[12px] font-semibold truncate">${escapeHtml(label)}</span>
+            </div>
+          `;
+        }
+        return `
+          <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-400">
+            <i data-lucide="x-circle" class="w-4 h-4 text-slate-300 shrink-0"></i>
+            <span class="text-[12px] font-medium truncate">${escapeHtml(label)}</span>
+          </div>
+        `;
+      }
+
+      function openDetail(job) {
+        destroyDetailMap();
+        state.selectedJob = job;
+        els.detailJobId.textContent = safeStr(job.id, '-');
+
+        const iconName = sanitizeIconName(job.icon);
+        const colorCls = getCategoryColor(job.category);
+        const salaryText = formatSalary(job);
+
+        const locationParts = [job.location_area, job.location_region, job.location_country]
+          .map((v) => safeStr(v))
+          .filter(Boolean);
+        const fullLocation = locationParts.length ? locationParts.join(', ') : 'Singapore';
+
+        const nationalities = Array.isArray(job.eligible_nationalities)
+          ? job.eligible_nationalities.map((n) => safeStr(n)).filter(Boolean)
+          : [];
+
+        const descriptionText = safeStr(job.full_description) || safeStr(job.description) || 'Tidak ada deskripsi tambahan untuk posisi ini.';
+
+        const responsibilities = Array.isArray(job.responsibilities)
+          ? job.responsibilities.map(cleanListPrefix).filter(Boolean)
+          : [];
+
+        const qualifications = Array.isArray(job.qualifications)
+          ? job.qualifications.map(cleanListPrefix).filter(Boolean)
+          : [];
+
+        const skills = Array.isArray(job.skills)
+          ? job.skills.map(cleanListPrefix).filter(Boolean)
+          : [];
+
+        const hasCoords =
+          Number.isFinite(Number(job.location_latitude)) &&
+          Number.isFinite(Number(job.location_longitude)) &&
+          job.location_latitude !== null &&
+          job.location_longitude !== null;
+
+        els.btnViewMap.disabled = !hasCoords;
+        els.btnViewMap.classList.toggle('opacity-50', !hasCoords);
+
+        els.detailScrollArea.innerHTML = `
+          <!-- Hero Header Card -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+            <div class="flex items-start gap-3.5 mb-3.5">
+              <div class="w-14 h-14 rounded-2xl border ${colorCls} flex items-center justify-center shrink-0">
+                <i data-lucide="${escapeHtml(iconName)}" class="w-7 h-7"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-600 mb-0.5 truncate max-w-full">
+                  ${escapeHtml(safeStr(job.category, 'Umum'))}
+                </span>
+                <h2 class="text-[17px] font-extrabold text-slate-900 leading-snug">
+                  ${escapeHtml(safeStr(job.title, 'Lowongan Kerja'))}
+                </h2>
+                <p class="text-[13px] font-medium text-slate-500 mt-0.5">
+                  ${escapeHtml(safeStr(job.company, '-'))}
+                </p>
+              </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="flex flex-wrap gap-1.5 mb-3.5">
+              ${job.employment_type ? `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11.5px] font-semibold">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-500"></i>
+                  ${escapeHtml(job.employment_type)}
+                </span>
+              ` : ''}
+              ${job.experience_level ? `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11.5px] font-semibold">
+                  <i data-lucide="award" class="w-3.5 h-3.5 text-slate-500"></i>
+                  ${escapeHtml(job.experience_level)}
+                </span>
+              ` : ''}
+              ${job.salary_negotiable ? `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-100 text-amber-700 text-[11.5px] font-semibold">
+                  Negosiasi
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- Salary Highlight -->
+            <div class="rounded-xl bg-blue-50/80 border border-blue-100 px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <span class="text-[11.5px] font-semibold text-blue-700/80">Estimasi Gaji</span>
+              <span class="text-[15px] font-extrabold text-blue-700">${escapeHtml(salaryText)}</span>
+            </div>
+          </div>
+
+          <!-- Lokasi & Eligibility Card -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm space-y-3.5">
+            <div class="flex items-start gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-[12px] font-bold uppercase tracking-wider text-slate-400">Lokasi Kerja</h3>
+                <p class="text-[13.5px] font-semibold text-slate-800 leading-snug mt-0.5">${escapeHtml(fullLocation)}</p>
+                ${job.location_address ? `<p class="text-[12px] text-slate-500 mt-0.5">${escapeHtml(job.location_address)}${job.location_postal_code ? `, ${escapeHtml(job.location_postal_code)}` : ''}</p>` : ''}
+                ${job.location_precision ? `<p class="text-[11px] text-slate-400 mt-0.5">Presisi lokasi: ${escapeHtml(job.location_precision)}</p>` : ''}
+              </div>
+            </div>
+
+            ${hasCoords ? `
+              <div class="rounded-xl overflow-hidden border border-slate-200/80 bg-slate-100">
+                <div id="detail-map" class="w-full h-44 z-0"></div>
+                <div class="px-3 py-2 bg-slate-50 border-t border-slate-200/70 flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-medium text-slate-500 truncate">
+                    ${Number(job.location_latitude).toFixed(5)}, ${Number(job.location_longitude).toFixed(5)}
+                  </span>
+                  <a
+                    href="https://www.google.com/maps?q=${encodeURIComponent(job.location_latitude)},${encodeURIComponent(job.location_longitude)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-[11.5px] font-bold text-blue-600 hover:text-blue-700 shrink-0"
+                  >
+                    <span>Google Maps</span>
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </a>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="pt-3 border-t border-slate-100">
+              <h3 class="text-[12px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Status Izin Kerja & Visa</h3>
+              <div class="grid grid-cols-2 gap-2">
+                ${renderVisaPill('Work Permit', Boolean(job.work_permit))}
+                ${renderVisaPill('S Pass', Boolean(job.s_pass))}
+                ${renderVisaPill('Employment Pass', Boolean(job.employment_pass))}
+                ${renderVisaPill('Visa Sponsorship', Boolean(job.visa_sponsorship))}
+              </div>
+            </div>
+
+            ${nationalities.length > 0 ? `
+              <div class="pt-3 border-t border-slate-100">
+                <h3 class="text-[12px] font-bold uppercase tracking-wider text-slate-400 mb-2">Kewarganegaraan yang Memenuhi Syarat</h3>
+                <div class="flex flex-wrap gap-1.5">
+                  ${nationalities.map((nat) => `
+                    <span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200/80 text-slate-700 text-[11.5px] font-semibold">
+                      ${escapeHtml(nat)}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Ringkasan & Deskripsi Lengkap -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+            <h3 class="text-[14px] font-bold text-slate-900 mb-2 flex items-center gap-2">
+              <i data-lucide="file-text" class="w-4 h-4 text-blue-600"></i>
+              Deskripsi Pekerjaan
+            </h3>
+            <p class="text-[13px] text-slate-600 leading-relaxed whitespace-pre-line">${escapeHtml(descriptionText)}</p>
+          </div>
+
+          <!-- Pengalaman & Pendidikan -->
+          ${(job.experience_required || job.education_required) ? `
+            <div class="grid grid-cols-2 gap-3">
+              ${job.experience_required ? `
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm">
+                  <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                    <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                    Pengalaman
+                  </div>
+                  <p class="text-[12.5px] font-semibold text-slate-800 leading-snug">${escapeHtml(job.experience_required)}</p>
+                </div>
+              ` : ''}
+              ${job.education_required ? `
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm">
+                  <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                    Pendidikan
+                  </div>
+                  <p class="text-[12.5px] font-semibold text-slate-800 leading-snug">${escapeHtml(job.education_required)}</p>
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+
+          <!-- Tanggung Jawab -->
+          ${responsibilities.length > 0 ? `
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+              <h3 class="text-[14px] font-bold text-slate-900 mb-2.5 flex items-center gap-2">
+                <i data-lucide="list-checks" class="w-4 h-4 text-blue-600"></i>
+                Tanggung Jawab
+              </h3>
+              <ul class="space-y-2">
+                ${responsibilities.map((item) => `
+                  <li class="flex items-start gap-2.5 text-[13px] text-slate-600 leading-relaxed">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2 shrink-0"></span>
+                    <span>${escapeHtml(item)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          ` : ''}
+
+          <!-- Kualifikasi -->
+          ${qualifications.length > 0 ? `
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+              <h3 class="text-[14px] font-bold text-slate-900 mb-2.5 flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                Kualifikasi
+              </h3>
+              <ul class="space-y-2">
+                ${qualifications.map((item) => `
+                  <li class="flex items-start gap-2 text-[13px] text-slate-600 leading-relaxed">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 mt-0.5 shrink-0"></i>
+                    <span>${escapeHtml(item)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          ` : ''}
+
+          <!-- Keahlian -->
+          ${skills.length > 0 ? `
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+              <h3 class="text-[14px] font-bold text-slate-900 mb-2.5 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+                Keahlian
+              </h3>
+              <div class="flex flex-wrap gap-1.5">
+                ${skills.map((skill) => `
+                  <span class="px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200/80 text-slate-700 text-[12px] font-medium">
+                    ${escapeHtml(skill)}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        `;
+
+        els.detailScrollArea.scrollTop = 0;
+        els.detailPage.classList.add('is-open');
+        els.detailPage.setAttribute('aria-hidden', 'false');
+        renderIcons();
+
+        // Initialize Leaflet map after detail drawer is visible
+        if (hasCoords && window.L) {
+          const lat = Number(job.location_latitude);
+          const lng = Number(job.location_longitude);
+          const mapEl = document.getElementById('detail-map');
+          if (mapEl) {
+            detailMapInstance = L.map(mapEl, {
+              center: [lat, lng],
+              zoom: 14,
+              zoomControl: true,
+              scrollWheelZoom: false,
+            });
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+              attribution: '&copy; OpenStreetMap contributors',
+              maxZoom: 19,
+              crossOrigin: true,
+            }).addTo(detailMapInstance);
+
+            const popupHtml = `
+              <div style="font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.35;">
+                <strong style="font-size: 12.5px; color: #0f172a;">${escapeHtml(safeStr(job.company, 'Lokasi Kerja'))}</strong><br/>
+                <span style="font-size: 11.5px; color: #64748b;">${escapeHtml(safeStr(job.location_area) || fullLocation)}</span>
+              </div>
+            `;
+
+            L.marker([lat, lng])
+              .addTo(detailMapInstance)
+              .bindPopup(popupHtml)
+              .openPopup();
+
+            // Fix map tile rendering after slide-in CSS transition
+            setTimeout(() => {
+              if (detailMapInstance) {
+                detailMapInstance.invalidateSize();
+              }
+            }, 320);
+          }
+        }
+      }
+
+      function closeDetail() {
+        els.detailPage.classList.remove('is-open');
+        els.detailPage.setAttribute('aria-hidden', 'true');
+        closeApplySheet();
+        destroyDetailMap();
+      }
+
+      function openApplySheet() {
+        if (!state.selectedJob) return;
+        els.sheetJobSummary.textContent = `Anda akan melamar posisi ${safeStr(state.selectedJob.title)} di ${safeStr(state.selectedJob.company)}.`;
+        els.applySheetBackdrop.classList.add('is-open');
+      }
+
+      function closeApplySheet() {
+        els.applySheetBackdrop.classList.remove('is-open');
+      }
+
+      // ==================== FETCH API ====================
+      async function fetchJobs() {
+        state.isLoading = true;
+        updateCountSubtitle();
+        renderSkeletons();
+        setViewState('loading');
+        renderIcons();
+
+        try {
+          const response = await fetch(API_URL, {
+            method: 'GET',
+            headers: { Accept: 'application/json' },
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: Tidak dapat mengambil data.`);
+          }
+
+          const payload = await response.json();
+          if (!payload || !payload.success || !Array.isArray(payload.data)) {
+            throw new Error('Format respons dari server tidak sesuai.');
+          }
+
+          state.jobs = payload.data;
+          state.isLoading = false;
+          buildFilterChips();
+          applyFilters();
+        } catch (err) {
+          state.isLoading = false;
+          els.errorMessage.textContent = err && err.message
+            ? err.message
+            : 'Terjadi kesalahan jaringan. Silakan coba lagi.';
+          updateCountSubtitle();
+          setViewState('error');
+          renderIcons();
+        }
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      els.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        const hasVal = state.searchQuery.length > 0;
+        els.btnClearSearch.classList.toggle('hidden', !hasVal);
+        els.btnClearSearch.classList.toggle('flex', hasVal);
+        applyFilters();
+      });
+
+      els.btnClearSearch.addEventListener('click', () => {
+        els.searchInput.value = '';
+        state.searchQuery = '';
+        els.btnClearSearch.classList.add('hidden');
+        els.btnClearSearch.classList.remove('flex');
+        els.searchInput.focus();
+        applyFilters();
+      });
+
+      els.btnRefresh.addEventListener('click', () => {
+        if (!state.isLoading) fetchJobs();
+      });
+
+      els.btnRetry.addEventListener('click', fetchJobs);
+
+      els.btnResetFilter.addEventListener('click', () => {
+        state.activeFilter = 'Semua';
+        state.searchQuery = '';
+        els.searchInput.value = '';
+        els.btnClearSearch.classList.add('hidden');
+        els.btnClearSearch.classList.remove('flex');
+        buildFilterChips();
+        applyFilters();
+      });
+
+      els.btnBack.addEventListener('click', closeDetail);
+
+      els.btnShare.addEventListener('click', async () => {
+        if (!state.selectedJob) return;
+        const j = state.selectedJob;
+        const shareData = {
+          title: `${safeStr(j.title)} - ${safeStr(j.company)}`,
+          text: `Cek lowongan ${safeStr(j.title)} di ${safeStr(j.company)} (${formatSalary(j)})`,
+          url: window.location.href,
+        };
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        copyTextFallback(`${shareData.title} — ${shareData.url}`);
+        showToast('Tautan lowongan disalin!');
+      });
+
+      els.btnViewMap.addEventListener('click', () => {
+        if (!state.selectedJob) return;
+        const lat = state.selectedJob.location_latitude;
+        const lng = state.selectedJob.location_longitude;
+        if (lat !== null && lng !== null && Number.isFinite(Number(lat)) && Number.isFinite(Number(lng))) {
+          const url = `https://www.google.com/maps?q=${encodeURIComponent(lat)},${encodeURIComponent(lng)}`;
+          window.open(url, '_blank', 'noopener,noreferrer');
+        } else {
+          showToast('Koordinat peta tidak tersedia');
+        }
+      });
+
+      els.btnApplyNow.addEventListener('click', () => {
+        window.location.href = 'https://andariasstore.github.io/login.html';
+      });
+      els.btnSheetCancel.addEventListener('click', closeApplySheet);
+      els.applySheetBackdrop.addEventListener('click', (e) => {
+        if (e.target === els.applySheetBackdrop) closeApplySheet();
+      });
+      els.btnSheetConfirm.addEventListener('click', () => {
+        closeApplySheet();
+        showToast('Lamaran berhasil dikirim!');
+      });
+
+      // Initialize app on load
+      renderIcons();
+      fetchJobs();
+    })();
+  </script>
 </body>
 </html>
