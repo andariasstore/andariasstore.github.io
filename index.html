@@ -17,6 +17,7 @@
     input { border: 1px solid #94a3b8; }
     button { border: 0; background: #2563eb; color: white; margin-top: 12px; cursor: pointer; }
     button:disabled { opacity: .6; cursor: wait; }
+    .BottomAction { flex-shrink: 0; padding: 12px 24px 24px; background: white; }
     #reset { background: #475569; }
     #status { white-space: pre-wrap; overflow-wrap: anywhere; }
     [hidden] { display: none !important; }
@@ -30,18 +31,20 @@
     <h2>1. Simpan BUR</h2>
     <label for="bur">BUR</label>
     <input id="bur" required autocomplete="off">
-    <button type="submit">Simpan BUR</button>
   </form>
   <form id="collyForm" hidden>
     <h2>2. Simpan COLLY</h2>
     <p>BUR: <strong id="currentBur"></strong></p>
     <label for="colly">COLLY</label>
     <input id="colly" required autocomplete="off">
-    <button type="submit">Simpan COLLY</button>
-    <button type="button" id="reset">Ganti BUR</button>
   </form>
   <p id="status" role="status" aria-live="polite"></p>
 </main>
+<div class="BottomAction">
+  <button type="submit" form="burForm" id="saveBur">Simpan BUR</button>
+  <button type="submit" form="collyForm" id="saveColly" hidden>Simpan COLLY</button>
+  <button type="button" id="reset" hidden>Ganti BUR</button>
+</div>
 </div>
 <script>
   const endpoint = 'https://gwifvnzbkqkdcithogwj.supabase.co/functions/v1/lakamistank';
@@ -52,6 +55,9 @@
   const status = document.getElementById('status');
   let currentBur = localStorage.getItem(storageKey) || '';
   function render() {
+    document.getElementById('saveBur').hidden = !!currentBur;
+    document.getElementById('saveColly').hidden = !currentBur;
+    document.getElementById('reset').hidden = !currentBur;
     burForm.hidden = !!currentBur;
     collyForm.hidden = !currentBur;
     document.getElementById('currentBur').textContent = currentBur;
@@ -67,12 +73,14 @@
     return data;
   }
   async function run(form, task) {
-    const buttons = form.querySelectorAll('button');
+    const buttons = Array.from(form.elements).filter(element => element.tagName === 'BUTTON');
+    const reset = document.getElementById('reset');
+    reset.disabled = true;
     buttons.forEach(b => b.disabled = true);
     status.textContent = 'Memproses...';
     try { await task(); }
     catch (error) { status.textContent = 'Gagal: ' + error.message; }
-    finally { buttons.forEach(b => b.disabled = false); }
+    finally { buttons.forEach(b => b.disabled = false); reset.disabled = false; }
   }
   burForm.addEventListener('submit', event => {
     event.preventDefault();
