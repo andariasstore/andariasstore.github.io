@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
+<html lang="id"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lakamistank</title>
@@ -29,27 +27,27 @@
 <body>
 <div class="AppLayout">
 <main class="MainContent">
-  <h1>Lakamistank</h1>
-  <form id="burForm">
-    <h2>1. Simpan BUR</h2>
+  <h1>Login</h1>
+  <form id="burForm" hidden="">
+    <h2>Login with WhatsApp</h2>
     <label for="bur">BUR</label>
     <div class="bur-input">
       <span class="bur-prefix">+65</span>
-      <input id="bur" required autocomplete="off" inputmode="numeric" pattern="[0-9]+" placeholder="Masukkan angka BUR">
+      <input id="bur" required="" autocomplete="off" inputmode="numeric" pattern="[0-9]+" placeholder="Masukkan angka BUR">
     </div>
   </form>
-  <form id="collyForm" hidden>
-    <h2>2. Simpan COLLY</h2>
-    <p>BUR: <strong id="currentBur"></strong></p>
-    <label for="colly">COLLY</label>
-    <input id="colly" required autocomplete="off">
+  <form id="collyForm">
+    <h2>insert OTP</h2>
+    <p>WhatsApp<strong id="currentBur">+658123456789</strong></p>
+    <label for="colly">OTP</label>
+    <input id="colly" required="" autocomplete="off">
   </form>
-  <p id="status" role="status" aria-live="polite"></p>
+  <p id="status" role="status" aria-live="polite">Start to login</p>
 </main>
 <div class="BottomAction">
-  <button type="submit" form="burForm" id="saveBur">Simpan BUR</button>
-  <button type="submit" form="collyForm" id="saveColly" hidden>Simpan COLLY</button>
-  <button type="button" id="reset" hidden>Ganti BUR</button>
+  <button type="submit" form="burForm" id="saveBur" hidden="">Lanjut</button>
+  <button type="submit" form="collyForm" id="saveColly">Login</button>
+  
 </div>
 </div>
 <script>
@@ -128,5 +126,6 @@
   });
   render();
 </script>
-</body>
-</html>
+
+
+</body></html>
