@@ -6,8 +6,11 @@
   <title>Lakamistank</title>
   <style>
     * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
     body { margin: 0; font: 16px system-ui, sans-serif; background: #f1f5f9; color: #0f172a; }
-    main { max-width: 480px; margin: 32px auto; padding: 24px; background: white; border-radius: 16px; }
+    .AppLayout { display: flex; flex-direction: column; height: 100%; width: 100%; max-width: 500px; margin: 0 auto; overflow: hidden; }
+    .MainContent { flex: 1; min-height: 0; overflow-y: auto; }
+    main { width: 100%; margin: 0 auto; padding: 24px; background: white; border-radius: 16px; }
     h1 { margin-top: 0; }
     label { display: block; margin: 16px 0 6px; }
     input, button { width: 100%; padding: 12px; font: inherit; border-radius: 8px; }
@@ -20,7 +23,8 @@
   </style>
 </head>
 <body>
-<main>
+<div class="AppLayout">
+<main class="MainContent">
   <h1>Lakamistank</h1>
   <form id="burForm">
     <h2>1. Simpan BUR</h2>
@@ -38,6 +42,7 @@
   </form>
   <p id="status" role="status" aria-live="polite"></p>
 </main>
+</div>
 <script>
   const endpoint = 'https://gwifvnzbkqkdcithogwj.supabase.co/functions/v1/lakamistank';
   const key = 'sb_publishable_czWvmOvvpVNWJOk7p4zONw_JxMKNRxG';
