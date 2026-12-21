@@ -101,7 +101,8 @@
     if (!colly || !currentBur) return;
     run(collyForm, async () => {
       await send({ action: 'save_colly', bur: currentBur, colly });
-      status.textContent = 'COLLY berhasil disimpan.';
+      localStorage.removeItem(storageKey);
+      window.location.href = './account.html';
     });
   });
   document.getElementById('reset').addEventListener('click', () => {
