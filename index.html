@@ -15,6 +15,9 @@
     label { display: block; margin: 16px 0 6px; }
     input, button { width: 100%; padding: 12px; font: inherit; border-radius: 8px; }
     input { border: 1px solid #94a3b8; }
+    .bur-input { display: flex; align-items: stretch; border: 1px solid #94a3b8; border-radius: 8px; overflow: hidden; }
+    .bur-prefix { display: flex; align-items: center; padding: 0 12px; background: #e2e8f0; }
+    .bur-input input { flex: 1; min-width: 0; border: 0; border-radius: 0; }
     button { border: 0; background: #2563eb; color: white; margin-top: 12px; cursor: pointer; }
     button:disabled { opacity: .6; cursor: wait; }
     .BottomAction { flex-shrink: 0; padding: 12px 24px 24px; background: white; }
@@ -30,7 +33,10 @@
   <form id="burForm">
     <h2>1. Simpan BUR</h2>
     <label for="bur">BUR</label>
-    <input id="bur" required autocomplete="off">
+    <div class="bur-input">
+      <span class="bur-prefix">+65</span>
+      <input id="bur" required autocomplete="off" inputmode="numeric" pattern="[0-9]+" placeholder="Masukkan angka BUR">
+    </div>
   </form>
   <form id="collyForm" hidden>
     <h2>2. Simpan COLLY</h2>
@@ -84,8 +90,8 @@
   }
   burForm.addEventListener('submit', event => {
     event.preventDefault();
-    const bur = document.getElementById('bur').value.trim();
-    if (!bur) return;
+    const bur = '+65' + document.getElementById('bur').value.trim();
+    if (!/^\+65[0-9]+$/.test(bur)) return;
     run(burForm, async () => {
       await send({ action: 'save_bur', bur });
       currentBur = bur;
