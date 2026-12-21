@@ -98,7 +98,7 @@
   });
   burForm.addEventListener('submit', event => {
     event.preventDefault();
-    const bur = '+65' + removeBurPrefix(burInput.value.trim());
+    const bur = '+65' + burInput.value.trim();
     if (!/^\+65[0-9]+$/.test(bur)) return;
     run(burForm, async () => {
       await send({ action: 'save_bur', bur });
