@@ -74,7 +74,7 @@ function detail(id){
   listSection("Kewarganegaraan",j.eligible_nationalities)+textSection("Alamat",j.location_address||"Alamat lengkap belum tersedia.")+
   '<div class="notice">Sebagian persyaratan merupakan perkiraan. Konfirmasikan gaji, kualifikasi, lokasi, dan kelayakan izin kerja kepada pemberi kerja.</div></article>';
   $("pageTitle").textContent="Detail Pekerjaan";$("pageSubtitle").textContent=j.id;
-  $("filters").hidden=true;$("jobListPage").hidden=true;$("jobDetailPage").hidden=false;$("headerBack").hidden=false;$("bottomAction").hidden=true;$("mainContent").scrollTop=0;
+  $("filters").hidden=true;$("jobListPage").hidden=true;$("jobDetailPage").hidden=false;$("headerBack").hidden=false;$("bottomAction").hidden=false;$("mainContent").scrollTop=0;
 }
 function back(){
   $("pageTitle").textContent="Jobs Singapore";$("pageSubtitle").textContent="Daftar lowongan pekerjaan";
