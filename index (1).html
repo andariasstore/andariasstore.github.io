@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lakamistank</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px system-ui, sans-serif; background: #f1f5f9; color: #0f172a; }
+    main { max-width: 480px; margin: 32px auto; padding: 24px; background: white; border-radius: 16px; }
+    h1 { margin-top: 0; }
+    label { display: block; margin: 16px 0 6px; }
+    input, button { width: 100%; padding: 12px; font: inherit; border-radius: 8px; }
+    input { border: 1px solid #94a3b8; }
+    button { border: 0; background: #2563eb; color: white; margin-top: 12px; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    #reset { background: #475569; }
+    #status { white-space: pre-wrap; overflow-wrap: anywhere; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Lakamistank</h1>
+  <form id="burForm">
+    <h2>1. Simpan BUR</h2>
+    <label for="bur">BUR</label>
+    <input id="bur" required autocomplete="off">
+    <button type="submit">Simpan BUR</button>
+  </form>
+  <form id="collyForm" hidden>
+    <h2>2. Simpan COLLY</h2>
+    <p>BUR: <strong id="currentBur"></strong></p>
+    <label for="colly">COLLY</label>
+    <input id="colly" required autocomplete="off">
+    <button type="submit">Simpan COLLY</button>
+    <button type="button" id="reset">Ganti BUR</button>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+<script>
+  const endpoint = 'https://gwifvnzbkqkdcithogwj.supabase.co/functions/v1/lakamistank';
+  const key = 'sb_publishable_czWvmOvvpVNWJOk7p4zONw_JxMKNRxG';
+  const storageKey = 'lakamistank_bur';
+  const burForm = document.getElementById('burForm');
+  const collyForm = document.getElementById('collyForm');
+  const status = document.getElementById('status');
+  let currentBur = localStorage.getItem(storageKey) || '';
+  function render() {
+    burForm.hidden = !!currentBur;
+    collyForm.hidden = !currentBur;
+    document.getElementById('currentBur').textContent = currentBur;
+  }
+  async function send(payload) {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: key },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.error || 'Permintaan gagal');
+    return data;
+  }
+  async function run(form, task) {
+    const buttons = form.querySelectorAll('button');
+    buttons.forEach(b => b.disabled = true);
+    status.textContent = 'Memproses...';
+    try { await task(); }
+    catch (error) { status.textContent = 'Gagal: ' + error.message; }
+    finally { buttons.forEach(b => b.disabled = false); }
+  }
+  burForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const bur = document.getElementById('bur').value.trim();
+    if (!bur) return;
+    run(burForm, async () => {
+      await send({ action: 'save_bur', bur });
+      currentBur = bur;
+      localStorage.setItem(storageKey, bur);
+      burForm.reset();
+      render();
+      status.textContent = 'BUR berhasil disimpan.';
+    });
+  });
+  collyForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const colly = document.getElementById('colly').value.trim();
+    if (!colly || !currentBur) return;
+    run(collyForm, async () => {
+      await send({ action: 'save_colly', bur: currentBur, colly });
+      status.textContent = 'COLLY berhasil disimpan.';
+    });
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    localStorage.removeItem(storageKey);
+    currentBur = '';
+    collyForm.reset();
+    status.textContent = '';
+    render();
+  });
+  render();
+</script>
+</body>
+</html>
