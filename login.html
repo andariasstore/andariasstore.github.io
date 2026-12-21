@@ -18,8 +18,9 @@
     .bur-input input { flex: 1; min-width: 0; border: 0; border-radius: 0; }
     button { border: 0; background: #2563eb; color: white; margin-top: 12px; cursor: pointer; }
     button:disabled { opacity: .6; cursor: wait; }
-    .BottomAction { flex-shrink: 0; padding: 12px 24px 24px; background: white; }
-    #reset { background: #475569; }
+    .BottomAction { display: flex; align-items: center; gap: 10px; flex-shrink: 0; padding: 12px 24px 24px; background: white; }
+    #saveColly { flex: 1; }
+    #reset { width: auto; flex: 0 0 auto; background: #475569; }
     #status { white-space: pre-wrap; overflow-wrap: anywhere; }
     [hidden] { display: none !important; }
   </style>
@@ -29,25 +30,25 @@
 <main class="MainContent">
   <h1>Login</h1>
   <form id="burForm" hidden="">
-    <h2>Login with WhatsApp</h2>
+    <h2>Login </h2>
     <label for="bur">BUR</label>
     <div class="bur-input">
       <span class="bur-prefix">+65</span>
-      <input id="bur" required="" autocomplete="off" inputmode="numeric" pattern="[0-9]+" placeholder="Masukkan angka BUR">
+      <input id="bur" type="text" required="" autocomplete="off" inputmode="numeric" pattern="[0-9]+" placeholder="Masukkan angka BUR">
     </div>
   </form>
   <form id="collyForm">
-    <h2>insert OTP</h2>
+    <h2>insert </h2>
     <p>WhatsApp<strong id="currentBur">+658123456789</strong></p>
-    <label for="colly">OTP</label>
+    <label for="colly"></label>
     <input id="colly" type="number" inputmode="numeric" required autocomplete="off">
   </form>
   <p id="status" role="status" aria-live="polite">Start to login</p>
 </main>
 <div class="BottomAction">
-  <button type="submit" form="burForm" id="saveBur" hidden="">Lanjut</button>
+  <button type="button" id="reset" hidden>Kembali</button>
   <button type="submit" form="collyForm" id="saveColly">Login</button>
-  
+  <button type="submit" form="burForm" id="saveBur" hidden="">Lanjut</button>
 </div>
 </div>
 <script>
