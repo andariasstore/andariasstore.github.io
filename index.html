@@ -55,7 +55,7 @@ function render(){
   const q=$("search").value.trim().toLowerCase(), cat=$("category").value;
   const filtered=jobs.filter(j=>[j.id,j.title,j.company,j.category,j.location_area,j.location_region,j.location_country].filter(Boolean).join(" ").toLowerCase().includes(q)&&(!cat||j.category===cat));
   $("jobCount").textContent=filtered.length+" pekerjaan ditemukan";
-  $("jobList").innerHTML=filtered.length?filtered.map(j=>'<article class="card">'+head(j)+'<p class="description">'+esc(j.description)+'</p><button data-job-id="'+esc(j.id)+'">Lihat Detail</button></article>').join(""):'<div class="empty">Tidak ada pekerjaan yang ditemukan.</div>';
+  $("jobList").innerHTML=filtered.length?filtered.map(j=>'<article class="card">'+head(j)+'<button data-job-id="'+esc(j.id)+'">Lihat Detail</button></article>').join(""):'<div class="empty">Tidak ada pekerjaan yang ditemukan.</div>';
 }
 function textSection(title,v){return v?'<section class="detail-section"><h3>'+esc(title)+'</h3><p>'+esc(v)+'</p></section>':""}
 function listSection(title,items){return Array.isArray(items)&&items.length?'<section class="detail-section"><h3>'+esc(title)+'</h3><ul>'+items.map(v=>'<li>'+esc(v)+'</li>').join("")+'</ul></section>':""}
