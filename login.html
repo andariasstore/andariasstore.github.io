@@ -1,6 +1,6 @@
 <html lang="id"><head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Lakamistank</title>
   <style>
     * { box-sizing: border-box; }
@@ -23,6 +23,9 @@
     #reset { width: auto; flex: 0 0 auto; background: #475569; }
     #status { white-space: pre-wrap; overflow-wrap: anywhere; }
     [hidden] { display: none !important; }
+      .BottomAction { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+    .MainContent { padding-top: max(24px, env(safe-area-inset-top)); }
+    :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -30,7 +33,7 @@
 <main class="MainContent">
   <h1>Login</h1>
   <form id="burForm" hidden="">
-    <h2>Login </h2>
+    <h2>Masukkan BUR</h2>
     <label for="bur">BUR</label>
     <div class="bur-input">
       <span class="bur-prefix">+65</span>
@@ -38,12 +41,12 @@
     </div>
   </form>
   <form id="collyForm">
-    <h2>insert </h2>
+    <h2>Masukkan COLLY</h2>
     <p>WhatsApp<strong id="currentBur">+658123456789</strong></p>
-    <label for="colly"></label>
+    <label for="colly">Nomor COLLY</label>
     <input id="colly" type="number" inputmode="numeric" required autocomplete="off">
   </form>
-  <p id="status" role="status" aria-live="polite">Start to login</p>
+  <p id="status" role="status" aria-live="polite">Masukkan BUR untuk melanjutkan.</p>
 </main>
 <div class="BottomAction">
   <button type="button" id="reset" hidden>Kembali</button>
