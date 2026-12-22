@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Account</title>
   <style>
     * { box-sizing: border-box; }
@@ -13,6 +13,9 @@
     h1 { margin-top: 0; }
     .BottomAction { flex-shrink: 0; padding: 12px 24px 24px; background: white; }
     a { display: block; width: 100%; padding: 12px; font: inherit; border-radius: 8px; background: #2563eb; color: white; text-align: center; text-decoration: none; }
+      .BottomAction { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+    .MainContent { padding-top: max(24px, env(safe-area-inset-top)); }
+    :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
   </style>
 </head>
 <body>
