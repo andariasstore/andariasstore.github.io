@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SG Jobs — Mobile Job Finder</title>
 
   <!-- Google Fonts: Plus Jakarta Sans -->
@@ -57,7 +57,7 @@
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
-      touch-action: pan-x pan-y;
+      /* Preserve native pinch zoom and browser gestures. */
     }
 
     button, a, input, [role="button"] {
@@ -101,6 +101,14 @@
       transform: translateY(0);
     }
 
+    /* Respect device insets and reduced-motion preferences. */
+    #app-shell { height: 100vh; height: 100dvh; }
+    #detail-jobsPages footer { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+    #list-jobsPages header { padding-top: max(1rem, env(safe-area-inset-top)); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
     /* Subtle skeleton shimmer */
     @keyframes shimmer {
       0% { background-position: -200% 0; }
@@ -128,7 +136,7 @@
 <body class="bg-slate-100 flex justify-center items-center min-h-[100dvh]">
 
   <!-- ==================== MOBILE-ONLY APP CONTAINER ==================== -->
-  <div id="app-shell" class="relative w-full max-w-[480px] h-[100dvh] bg-slate-50 flex flex-col overflow-hidden shadow-2xl shadow-slate-300/60 border-x border-slate-200/70">
+  <div id="app-shell" class="relative w-full max-w-[480px] bg-slate-50 flex flex-col overflow-hidden shadow-2xl shadow-slate-300/60 border-x border-slate-200/70">
 
     <!-- ==================== PAGE 1: LIST-JOBSPAGES ==================== -->
     <section id="list-jobsPages" class="flex flex-col w-full h-full overflow-hidden">
@@ -150,7 +158,7 @@
             id="btn-refresh"
             type="button"
             aria-label="Muat ulang lowongan"
-            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200/80 active:scale-95 text-slate-600 flex items-center justify-center transition shrink-0"
+            class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200/80 active:scale-95 text-slate-600 flex items-center justify-center transition shrink-0"
           >
             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
           </button>
@@ -393,44 +401,6 @@
         btnSheetConfirm: document.getElementById('btn-sheet-confirm'),
         toast: document.getElementById('toast'),
       };
-
-      // Prevent pinch-zoom & double-tap zoom on mobile browsers
-      document.addEventListener('gesturestart', (e) => e.preventDefault());
-      document.addEventListener('gesturechange', (e) => e.preventDefault());
-      document.addEventListener('gestureend', (e) => e.preventDefault());
-
-      document.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches.length > 1) {
-          e.preventDefault();
-        }
-      }, { passive: false });
-
-      let lastTouchEnd = 0;
-      document.addEventListener('touchend', (e) => {
-        const now = Date.now();
-        if (now - lastTouchEnd <= 300) {
-          e.preventDefault();
-        }
-        lastTouchEnd = now;
-      }, { passive: false });
-
-      document.addEventListener('dblclick', (e) => {
-        e.preventDefault();
-      }, { passive: false });
-
-      // Prevent desktop Ctrl/Cmd + scroll zoom
-      document.addEventListener('wheel', (e) => {
-        if (e.ctrlKey || e.metaKey) {
-          e.preventDefault();
-        }
-      }, { passive: false });
-
-      // Prevent keyboard zoom shortcuts (Ctrl/Cmd + '+', '-', '=')
-      document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) {
-          e.preventDefault();
-        }
-      });
 
       // ==================== HELPERS ====================
 
