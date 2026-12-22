@@ -101,6 +101,10 @@
       transform: translateY(0);
     }
 
+    #btn-back, #btn-share { min-width: 44px; min-height: 44px; }
+    #apply-sheet { max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+    :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+
     /* Respect device insets and reduced-motion preferences. */
     #app-shell { height: 100vh; height: 100dvh; }
     #detail-jobsPages footer { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
@@ -247,7 +251,7 @@
     <!-- ==================== PAGE 2: DETAIL-JOBSPAGES (SLIDE-IN DRAWER) ==================== -->
     <section
       id="detail-jobsPages"
-      aria-hidden="true"
+      aria-hidden="true" inert
       class="absolute inset-0 z-30 w-full h-full bg-slate-50 flex flex-col overflow-hidden"
     >
       <!-- Sticky Top Bar -->
@@ -303,15 +307,15 @@
     </section>
 
     <!-- ==================== APPLY CONFIRMATION BOTTOM SHEET ==================== -->
-    <div id="apply-sheet-backdrop" class="absolute inset-0 z-40 bg-slate-900/45 backdrop-blur-[2px] flex items-end">
-      <div id="apply-sheet" class="w-full bg-white rounded-t-3xl p-5 shadow-2xl border-t border-slate-200/80">
+    <div id="apply-sheet-backdrop" aria-hidden="true" inert class="absolute inset-0 z-40 bg-slate-900/45 backdrop-blur-[2px] flex items-end">
+      <div id="apply-sheet" role="dialog" aria-modal="true" aria-labelledby="apply-sheet-title" class="w-full bg-white rounded-t-3xl p-5 shadow-2xl border-t border-slate-200/80">
         <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4"></div>
         <div class="flex items-start gap-3 mb-4">
           <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
             <i data-lucide="check-circle-2" class="w-6 h-6"></i>
           </div>
           <div class="min-w-0">
-            <h3 class="text-[15px] font-extrabold text-slate-900 leading-snug">Konfirmasi Lamaran</h3>
+            <h3 id="apply-sheet-title" class="text-[15px] font-extrabold text-slate-900 leading-snug">Konfirmasi Lamaran</h3>
             <p id="sheet-job-summary" class="text-[12.5px] text-slate-500 leading-relaxed mt-0.5"></p>
           </div>
         </div>
@@ -765,7 +769,11 @@
         `;
       }
 
+      let detailReturnFocus = null;
+      let sheetReturnFocus = null;
+      const listPage = document.getElementById('list-jobsPages');
       function openDetail(job) {
+        detailReturnFocus = document.activeElement;
         destroyDetailMap();
         state.selectedJob = job;
         els.detailJobId.textContent = safeStr(job.id, '-');
@@ -1001,7 +1009,10 @@
 
         els.detailScrollArea.scrollTop = 0;
         els.detailPage.classList.add('is-open');
+        els.detailPage.inert = false;
         els.detailPage.setAttribute('aria-hidden', 'false');
+        listPage.inert = true;
+        els.btnBack.focus();
         renderIcons();
 
         // Initialize Leaflet map after detail drawer is visible
@@ -1047,18 +1058,31 @@
 
       function closeDetail() {
         els.detailPage.classList.remove('is-open');
-        els.detailPage.setAttribute('aria-hidden', 'true');
         closeApplySheet();
+        listPage.inert = false;
+        if (detailReturnFocus && detailReturnFocus.isConnected) detailReturnFocus.focus();
+        els.detailPage.inert = true;
+        els.detailPage.setAttribute('aria-hidden', 'true');
         destroyDetailMap();
       }
 
       function openApplySheet() {
         if (!state.selectedJob) return;
         els.sheetJobSummary.textContent = `Anda akan melamar posisi ${safeStr(state.selectedJob.title)} di ${safeStr(state.selectedJob.company)}.`;
+        sheetReturnFocus = document.activeElement;
+        els.applySheetBackdrop.inert = false;
+        els.applySheetBackdrop.setAttribute('aria-hidden', 'false');
         els.applySheetBackdrop.classList.add('is-open');
+        els.detailPage.inert = true;
+        els.btnSheetCancel.focus();
       }
 
       function closeApplySheet() {
+        if (!els.applySheetBackdrop.classList.contains('is-open')) return;
+        els.detailPage.inert = false;
+        if (sheetReturnFocus && sheetReturnFocus.isConnected) sheetReturnFocus.focus();
+        els.applySheetBackdrop.inert = true;
+        els.applySheetBackdrop.setAttribute('aria-hidden', 'true');
         els.applySheetBackdrop.classList.remove('is-open');
       }
 
@@ -1178,6 +1202,30 @@
       els.btnSheetConfirm.addEventListener('click', () => {
         closeApplySheet();
         showToast('Lamaran berhasil dikirim!');
+      });
+
+      // Keep keyboard focus within the active overlay.
+      document.addEventListener('keydown', (event) => {
+        const sheetOpen = els.applySheetBackdrop.classList.contains('is-open');
+        const detailOpen = els.detailPage.classList.contains('is-open');
+        if (!sheetOpen && !detailOpen) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          if (sheetOpen) closeApplySheet();
+          else closeDetail();
+          return;
+        }
+        if (event.key !== 'Tab') return;
+        const root = sheetOpen ? els.applySheetBackdrop : els.detailPage;
+        const items = Array.from(root.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), [tabindex="0"]'))
+          .filter(el => el.getClientRects().length && !el.closest('[inert]'));
+        if (!items.length) return;
+        const first = items[0], last = items[items.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !root.contains(document.activeElement))) {
+          event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !root.contains(document.activeElement))) {
+          event.preventDefault(); first.focus();
+        }
       });
 
       // Initialize app on load
